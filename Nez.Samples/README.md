@@ -10,7 +10,7 @@ From the repository root:
 dotnet run --project Nez.Samples/Nez.Samples.csproj
 ```
 
-Or select `Nez.Samples` as the startup project in `Nez.sln`. The initial scene has a selector on the right for all 17 samples. Press the backtick key for the debug console; `toggle-imgui` toggles the ImGui inspector on scenes that support it. Each scene displays its own controls.
+Or select `Nez.Samples` as the startup project in `Nez.sln`. The initial scene has a selector on the right for all 18 samples. Choose **UI Showcase** to edit a profile using text input, a dropdown, a slider, a checkbox, a scrollable list, and a confirmation dialog. Press the backtick key for the debug console. The `toggle-imgui` command toggles the ImGui inspector on scenes that support it.
 
 The sample references the default Nez, Farseer, and ImGui projects. Framework packages and backend-specific effects are inherited from Nez; the project copies its own content and Nez's auxiliary textures during build and publish. It does not use the old MG37/MG38/FNA projects or bundled native libraries.
 
@@ -28,7 +28,7 @@ See [graphics backends](../FAQs/GraphicsBackends.md) for runtime requirements. T
 
 ## Scene smoke test
 
-Add `--smoke-test` when starting the compiled application to cycle through all 17 scenes, render each for 12 frames, and exit. This needs a graphics device and an interactive desktop.
+Add `--smoke-test` when starting the compiled application to cycle through all 18 scenes, render each for 12 frames, and exit. This needs a graphics device and an interactive desktop.
 
 ```powershell
 dotnet Nez.Samples/bin/Debug/DesktopGL/Nez.Samples.dll --smoke-test
