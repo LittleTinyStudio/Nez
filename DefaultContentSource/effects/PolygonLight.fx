@@ -1,3 +1,5 @@
+#include "NezCompat.fxh"
+
 static const float3 black = float3( 0.0f, 0.0f, 0.0f );
 
 float2 lightSource; // light position in 2D world space
@@ -14,7 +16,7 @@ struct VertexShaderInput
 
 struct VertexShaderOutput
 {
-	float4 position : POSITION0;
+	float4 position : NEZ_POSITION;
 	float2 worldPos : TEXCOORD0;
 };
 
@@ -32,10 +34,10 @@ VertexShaderOutput mainVS( VertexShaderInput input )
 }
 
 
-float4 mainPS( VertexShaderOutput input ) : COLOR0
-{   
+float4 mainPS( VertexShaderOutput input ) : NEZ_TARGET0
+{
 	// compute the relative position of the pixel and the distance towards the light
-	float2 position = input.worldPos - lightSource;     
+	float2 position = input.worldPos - lightSource;
 	float dist = sqrt( dot( position, position ) );
 
 	// mix between black and the light color based on the distance and the power of the light
@@ -48,7 +50,7 @@ technique Technique1
 {
 	pass Pass1
 	{
-		VertexShader = compile vs_2_0 mainVS();
-		PixelShader = compile ps_2_0 mainPS();
+		VertexShader = compile NEZ_VS mainVS();
+		PixelShader = compile NEZ_PS mainPS();
 	}
 }

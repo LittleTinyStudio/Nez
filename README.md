@@ -67,9 +67,10 @@ Setup
 - clone or download the Nez repository
 - add the `Nez.Portable/Nez.csproj` project to your solution and add a reference to it in your main project
   - Requires .NET 8 SDK or newer and MonoGame DesktopGL 3.8.6.1. Build the repository with `dotnet build Nez.sln`.
+  - Vulkan: `dotnet build Nez.sln -p:MonoGamePlatform=DesktopVK`; Direct3D 12: `dotnet build Nez.sln -p:MonoGamePlatform=WindowsDX12`. See [graphics backends](FAQs/GraphicsBackends.md) for game integration and shader compilation.
 - make your main Game class (`Game1.cs` in a default project) subclass `Nez.Core`
 
-If you intend to use any of the built in Effects or PostProcessors you should also copy or link the `DefaultContent/MG3.8.1Effects` folder into your projects `Content/nez/effects` folder and the `DefaultContent/textures` folder into `Content/nez/textures`. Be sure to set the Build Action to Content and enable the "Copy to output directory" property so they get copied into your compiled game. See the Nez.Samples csproj for an example on how to do this.
+The selected backend's built-in Effects are copied automatically to `Content/nez/effects` during build and publish. If an effect needs auxiliary textures, copy or link `DefaultContent/textures` into `Content/nez/textures` and enable "Copy to output directory". Remove older manual effect links so they do not overwrite the selected backend's shaders.
 
 Note: if you get compile errors referencing a missing `project.assets.json` file run `msbuild Nez.sln /t:restore` in the root Nez folder to restore them.
 
@@ -80,7 +81,7 @@ The NuGet packages are long since deprecated. The source code has been carefully
 
 ---
 
-All Nez shaders are compiled for OpenGL so be sure to use the DesktopGL template, not DirectX! Nez only supports OpenGL out of the box to keep things compatible across Android/iOS/Mac/Linux/Windows.
+Nez includes OpenGL, Vulkan, and Direct3D 12 effects. Select one backend consistently throughout your game and its project references; shader binaries cannot be shared between backends.
 
 If you are developing a mobile application you will need to enable touch input by calling `Input.Touch.EnableTouchSupport()`.
 

@@ -11,25 +11,9 @@ title: Installation
 - make your main Game class (`Game1.cs` in a default project) subclass `Nez.Core`
 
 #### Linking default content
-If you intend to use any of the built in Effects or PostProcessors you should also copy or link the `DefaultContent/MG3.8.1Effects` folder into your projects `Content/nez/effects` folder and the `DefaultContent/textures` folder into `Content/nez/textures`. Be sure to set the Build Action to Content and enable the "Copy to output directory" property so they get copied into your compiled game. See the Nez.Samples csproj for an example on how to do this.
+Nez automatically copies the selected backend's built-in effects to Content/nez/effects during build and publish. Remove older manual effect links. Auxiliary textures still need to be copied from DefaultContent/textures when needed.
 
-In dotnet core, you can link content files by adding the following into your project.csproj.
-```xml
-<ItemGroup>
-    <Content Include="..\Nez\DefaultContent\MG3.8.1Effects\**">
-        <Link>Content\nez\effects\%(RecursiveDir)%(Filename)%(Extension)</Link>
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="..\Nez\DefaultContent\textures\**">
-        <Link>Content\nez\textures\%(RecursiveDir)%(Filename)%(Extension)</Link>
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="..\Nez\DefaultContent\NezDefaultBMFont.xnb">
-        <Link>Content\nez\NezDefaultBMFont.xnb</Link>
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-</ItemGroup>
-```
+Build Vulkan with `dotnet build Nez.sln -p:MonoGamePlatform=DesktopVK` or Direct3D 12 with `dotnet build Nez.sln -p:MonoGamePlatform=WindowsDX12`. Pass the same property when building or publishing your game. See [graphics backends](https://github.com/prime31/Nez/blob/master/FAQs/GraphicsBackends.md) for details.
 
 Note: if you get compile errors referencing a missing `project.assets.json` file run `msbuild Nez.sln /t:restore` in the root Nez folder to restore them.
 
@@ -41,6 +25,6 @@ The published Nez NuGet packages are deprecated. Reference the Nez source projec
 
 ---
 
-All Nez shaders are compiled for OpenGL so be sure to use the DesktopGL template, not DirectX! Nez only supports OpenGL out of the box to keep things compatible across Android/iOS/Mac/Linux/Windows.
+Nez includes OpenGL, Vulkan, and Direct3D 12 effects. Use matching framework packages and effect binaries for the selected backend.
 
 If you are developing a mobile application you will need to enable touch input by calling `Input.Touch.EnableTouchSupport()`.

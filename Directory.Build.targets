@@ -1,0 +1,6 @@
+<Project>
+  <Target Name="ValidateNezGraphicsPlatform" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(MonoGamePlatform)' != 'DesktopGL' and '$(MonoGamePlatform)' != 'DesktopVK' and '$(MonoGamePlatform)' != 'WindowsDX12'"
+           Text="MonoGamePlatform must be DesktopGL, DesktopVK, or WindowsDX12." />
+  </Target>
+</Project>

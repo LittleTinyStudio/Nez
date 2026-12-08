@@ -1070,6 +1070,8 @@ namespace Nez
 		{
 			if (_customEffect != null)
 			{
+				// Native sprite effects carry their own vertex stage and need the same projection.
+				_customEffect.Parameters["_nezMatrixTransform"]?.SetValue(_matrixTransformMatrix);
 				foreach (var pass in _customEffect.CurrentTechnique.Passes)
 				{
 					pass.Apply();

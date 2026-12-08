@@ -2,5 +2,11 @@ version: 0.0.{build}
 image: Visual Studio 2022
 configuration: Debug
 shallow_clone: true
+environment:
+  matrix:
+    - NEZ_GRAPHICS_PLATFORM: DesktopGL
+    - NEZ_GRAPHICS_PLATFORM: DesktopVK
+    - NEZ_GRAPHICS_PLATFORM: WindowsDX12
 build_script:
-  - cmd: dotnet build Nez.sln --configuration %CONFIGURATION%
+  - cmd: dotnet build Nez.sln --configuration %CONFIGURATION% -p:MonoGamePlatform=%NEZ_GRAPHICS_PLATFORM%
+  - cmd: dotnet build Tests/GraphicsSmoke/GraphicsSmoke.csproj --configuration %CONFIGURATION% -p:MonoGamePlatform=%NEZ_GRAPHICS_PLATFORM%

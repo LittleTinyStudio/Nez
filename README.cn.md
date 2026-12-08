@@ -65,9 +65,10 @@ Setup 构建
 - clone 或者下载这个仓库
 - 向你的解决方案和项目加入 `Nez.Portable/Nez.csproj` 的引用
   - 需要 .NET 8 SDK 或更新版本，使用 MonoGame DesktopGL 3.8.6.1。通过 `dotnet build Nez.sln` 构建仓库。
+  - Vulkan：`dotnet build Nez.sln -p:MonoGamePlatform=DesktopVK`；Direct3D 12：`dotnet build Nez.sln -p:MonoGamePlatform=WindowsDX12`。游戏接入及 Shader 编译见[图形后端说明](FAQs/GraphicsBackends.md)。
 - 创建你的主游戏类(默认项目里是`Game1.cs`类), 并且继承`Nez.Core`
 
-如果你希望使用任何内建的特效和 PostProcessors 你也要链接 `DefaultContent/MG3.8.1Effects` 目录到你项目的 `Content/nez/effects` 目录, `DefaultContent/textures` 到 `Content/nez/textures` 同理. 确保你的 Content 构建动作设置了 "复制到输出目录" 属性, 这样它们才会复制到你编译好的游戏里. 例子见 Nez.Samples 项目.
+构建和发布时会自动把所选后端的内建特效复制到 `Content/nez/effects`。若特效需要辅助纹理，请把 `DefaultContent/textures` 链接或复制到 `Content/nez/textures`，并设置“复制到输出目录”。请删除旧的手动特效链接，避免覆盖所选后端的 Shader。
 
 注意: 如果你得到了一个 `project.assets.json` 文件缺失的编译错误, 请在Nez根目录运行 `msbuild Nez.sln /t:restore` 以修复它们.
 
@@ -77,7 +78,7 @@ Setup 构建
 NuGet 包自废弃已经很久了. 源码里有内容很详细很有用的注释, 请使用源码.
 ---
 
-所有 Nez 的 shaders 都是为 OpenGL 编译的, 所以请确保使用 DesktopGL 模板, 不要用 DirectX! Nez 只支持 OpenGL 的开箱即用, 以确保跨 安卓/iOS/Mac/Linux/Windows 平台.
+Nez 提供 OpenGL、Vulkan 和 Direct3D 12 的 Shader。游戏及其项目引用需要统一选择后端，不同后端的 Shader 二进制文件不能混用。
 
 如果你需要开发一个移动端应用, 你需要调用 `Input.Touch.EnableTouchSupport()` 来开启触屏的支持.
 

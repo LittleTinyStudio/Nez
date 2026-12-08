@@ -1,7 +1,13 @@
 <Project>
   <!-- Isolate restore assets and exclude all generated output from source globs. -->
   <PropertyGroup>
-    <MSBuildProjectExtensionsPath>obj\$(MSBuildProjectName)\</MSBuildProjectExtensionsPath>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <MonoGamePlatform Condition="'$(MonoGamePlatform)' == ''">DesktopGL</MonoGamePlatform>
+    <MonoGameVersion>3.8.6.1</MonoGameVersion>
+    <MSBuildProjectExtensionsPath>obj\$(MSBuildProjectName)\$(MonoGamePlatform)\</MSBuildProjectExtensionsPath>
+    <IntermediateOutputPath>obj\$(MSBuildProjectName)\$(MonoGamePlatform)\$(Configuration)\</IntermediateOutputPath>
+    <OutputPath>bin\$(Configuration)\$(MonoGamePlatform)\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <DefaultItemExcludes>$(DefaultItemExcludes);obj\**;bin\**</DefaultItemExcludes>
   </PropertyGroup>
 </Project>

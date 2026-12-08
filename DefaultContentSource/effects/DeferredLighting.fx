@@ -1,3 +1,5 @@
+#include "NezCompat.fxh"
+
 // ##### ##### ##### ##### ##### ##### #####
 // ##### ##### Debugging/config  ##### #####
 // ##### ##### ##### ##### ##### ##### #####
@@ -18,7 +20,7 @@ float4x4 _worldToView;
 float4x4 _projection; // viewToCamera?
 float4x4 _screenToWorld; // this is used to compute the world-position
 
-// color of the light 
+// color of the light
 float3 _color;
 
 // this is the position of the light
@@ -31,8 +33,16 @@ float _lightRadius;
 float _lightIntensity;
 
 // normal map
+#ifdef NEZ_NATIVE
+Texture2D _normalMap : register(t0);
+#else
 texture _normalMap;
+#endif
+#ifdef NEZ_NATIVE
+SamplerState _normalMapSampler : register(s0) { Texture = <_normalMap>; };
+#else
 sampler _normalMapSampler = sampler_state { Texture = <_normalMap>; };
+#endif
 
 
 // ##### ##### ##### ##### ##### ##### #####
@@ -64,11 +74,27 @@ float _specularPower;
 // ##### ##### ##### ##### ##### ##### #####
 // ##### Final combine uniforms        #####
 // ##### ##### ##### ##### ##### ##### #####
+#ifdef NEZ_NATIVE
+Texture2D _colorMap : register(t1);
+#else
 texture _colorMap;
+#endif
+#ifdef NEZ_NATIVE
+SamplerState _colorMapSampler : register(s1) { Texture = <_colorMap>; };
+#else
 sampler _colorMapSampler = sampler_state { Texture = <_colorMap>; };
+#endif
 
+#ifdef NEZ_NATIVE
+Texture2D _lightMap : register(t2);
+#else
 texture _lightMap;
+#endif
+#ifdef NEZ_NATIVE
+SamplerState _lightMapSampler : register(s2) { Texture = <_lightMap>; };
+#else
 sampler _lightMapSampler = sampler_state { Texture = <_lightMap>; };
+#endif
 
 float3 _ambientColor;
 
@@ -101,7 +127,7 @@ inline float3 calcDiffuseContribution( float4 world, float4 screenPosition, out 
     screenPosition.xy /= screenPosition.w;
 
     // get normal data from the normalMap
-    float4 normalData = tex2D( _normalMapSampler, screenSpaceTexCoord );
+    float4 normalData = NEZ_SAMPLE(_normalMap, _normalMapSampler, screenSpaceTexCoord );
 
     // tranform normal back into [-1,1] range
     float3 normal = 2.0f * normalData.xyz - 1.0;
@@ -145,18 +171,18 @@ inline float3 calcDiffuseContribution( float4 world, float4 screenPosition, out 
 
 struct PixelClearGBufferOut
 {
-    float4 color : COLOR0;
-    float4 normal : COLOR1;
+    float4 color : NEZ_TARGET0;
+    float4 normal : NEZ_TARGET1;
 };
 
 
-float4 clearGBufferVert( float4 position:POSITION0 ) : POSITION0
+float4 clearGBufferVert( float4 position:POSITION0 ) : NEZ_POSITION
 {
     return position;
 }
 
 
-PixelClearGBufferOut clearGBufferPixel( float4 position:POSITION0 )
+PixelClearGBufferOut clearGBufferPixel( float4 position:NEZ_POSITION )
 {
     PixelClearGBufferOut output;
 
@@ -178,7 +204,7 @@ PixelClearGBufferOut clearGBufferPixel( float4 position:POSITION0 )
 
 struct VertexPointSpotOut
 {
-    float4 position 		: POSITION0;
+    float4 position 		: NEZ_POSITION;
     float4 screenPosition 	: TEXCOORD1;
 	float4 world			: TEXCOORD3;
 };
@@ -200,7 +226,7 @@ VertexPointSpotOut nonDirectionalLightVert( float4 position:POSITION0 )
 }
 
 
-float4 pointLightPixel( VertexPointSpotOut input ) : COLOR0
+float4 pointLightPixel( VertexPointSpotOut input ) : NEZ_TARGET0
 {
 	float attenuation;
 	float3 lightVector;
@@ -223,7 +249,7 @@ float4 pointLightPixel( VertexPointSpotOut input ) : COLOR0
 // ##### ##### Spot Light        ##### ##### ##### ##### ##### ##### #####
 // ##### ##### ##### ##### ##### ##### ##### ##### ##### ##### ##### #####
 
-float4 spotLightPixel( VertexPointSpotOut input ) : COLOR0
+float4 spotLightPixel( VertexPointSpotOut input ) : NEZ_TARGET0
 {
 	// standard diffuse
 	float attenuation;
@@ -256,7 +282,7 @@ float4 spotLightPixel( VertexPointSpotOut input ) : COLOR0
 // ##### ##### Area light        ##### ##### ##### ##### ##### ##### #####
 // ##### ##### ##### ##### ##### ##### ##### ##### ##### ##### ##### #####
 
-float4 areaLightPixel( VertexPointSpotOut input ) : COLOR0
+float4 areaLightPixel( VertexPointSpotOut input ) : NEZ_TARGET0
 {
     float2 screenPos = input.world.xy / input.world.w;
     float2 screenSpaceTexCoord = 0.5f * float2( screenPos.x, -screenPos.y ) + 0.5f;
@@ -265,7 +291,7 @@ float4 areaLightPixel( VertexPointSpotOut input ) : COLOR0
     input.screenPosition.xy /= input.screenPosition.w;
 
     // get normal data from the normalMap
-    float4 normalData = tex2D( _normalMapSampler, screenSpaceTexCoord );
+    float4 normalData = NEZ_SAMPLE(_normalMap, _normalMapSampler, screenSpaceTexCoord );
 
     // tranform normal back into [-1,1] range
     float3 normal = 2.0f * normalData.xyz - 1.0;
@@ -295,7 +321,7 @@ float4 areaLightPixel( VertexPointSpotOut input ) : COLOR0
 
 struct VertexPosTexCoordsOutput
 {
-    float4 position : POSITION0;
+    float4 position : NEZ_POSITION;
     float2 texCoord : TEXCOORD0;
 };
 
@@ -311,10 +337,10 @@ VertexPosTexCoordsOutput directionalLightVert( float4 position:POSITION0, float2
 }
 
 
-float4 directionalLightPixel( VertexPosTexCoordsOutput input ) : COLOR0
+float4 directionalLightPixel( VertexPosTexCoordsOutput input ) : NEZ_TARGET0
 {
     // get normal data from the normalMap
-    float4 normalData = tex2D( _normalMapSampler, input.texCoord );
+    float4 normalData = NEZ_SAMPLE(_normalMap, _normalMapSampler, input.texCoord );
 
     // tranform normal back into [-1,1] range
     float3 normal = 2.0f * normalData.xyz - 1.0f;
@@ -357,11 +383,11 @@ VertexPosTexCoordsOutput finalCombineVert( float4 position:POSITION0, float2 tex
     return output;
 }
 
-float4 finalCombinePixel( VertexPosTexCoordsOutput input ) : COLOR0
+float4 finalCombinePixel( VertexPosTexCoordsOutput input ) : NEZ_TARGET0
 {
-    float3 diffuseColor = tex2D( _colorMapSampler, input.texCoord ).rgb;
-    float selfIllumination = tex2D( _normalMapSampler, input.texCoord ).a;
-    float4 light = tex2D( _lightMapSampler, input.texCoord );
+    float3 diffuseColor = NEZ_SAMPLE(_colorMap, _colorMapSampler, input.texCoord ).rgb;
+    float selfIllumination = NEZ_SAMPLE(_normalMap, _normalMapSampler, input.texCoord ).a;
+    float4 light = NEZ_SAMPLE(_lightMap, _lightMapSampler, input.texCoord );
 
     // when we are self illuminated we disregard the lighting accumulation
     float3 diffuseLight = lerp( light.rgb, 1, selfIllumination );
@@ -380,7 +406,7 @@ float4 finalCombinePixel( VertexPosTexCoordsOutput input ) : COLOR0
 // ##### ##### ##### ##### ##### ##### ##### ##### ##### ##### ##### #####
 
 #define TECHNIQUE( name, vsname, psname ) \
-	technique name { pass { VertexShader = compile vs_2_0 vsname(); PixelShader = compile ps_2_0 psname(); } }
+	technique name { pass { VertexShader = compile NEZ_VS vsname(); PixelShader = compile NEZ_PS psname(); } }
 
 
 TECHNIQUE( ClearGBuffer, clearGBufferVert, clearGBufferPixel )

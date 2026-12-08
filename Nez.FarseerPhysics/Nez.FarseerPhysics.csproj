@@ -14,19 +14,8 @@
         <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
     </PropertyGroup>
 
-    <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-        <OutputPath>bin\Debug\</OutputPath>
-    </PropertyGroup>
-
-    <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-        <OutputPath>bin\Release\</OutputPath>
-    </PropertyGroup>
-
     <ItemGroup>
         <ProjectReference Include="..\Nez.Portable\Nez.csproj" />
-    </ItemGroup>
-    <ItemGroup>
-        <PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.6.1" />
     </ItemGroup>
     <Import Sdk="Microsoft.NET.Sdk" Project="Sdk.targets" />
 </Project>

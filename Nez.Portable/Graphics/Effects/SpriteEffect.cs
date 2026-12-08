@@ -9,8 +9,13 @@ namespace Nez
 		EffectParameter _matrixTransformParam;
 
 
-		public SpriteEffect() : base(Core.GraphicsDevice, EffectResource.SpriteEffectBytes)
+		public SpriteEffect() : this(new Microsoft.Xna.Framework.Graphics.SpriteEffect(Core.GraphicsDevice))
+		{}
+
+		// Clone the backend's stock shader instead of depending on private embedded resource names.
+		SpriteEffect(Microsoft.Xna.Framework.Graphics.SpriteEffect source) : base(source)
 		{
+			source.Dispose();
 			_matrixTransformParam = Parameters["MatrixTransform"];
 		}
 

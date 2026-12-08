@@ -59,7 +59,6 @@ namespace Nez
 		internal static byte[] SquaresTransitionBytes => GetFileResourceBytes("Content/nez/effects/transitions/Squares.mgfxo");
 
 		// sprite or post processor effects
-		internal static byte[] SpriteEffectBytes => GetMonoGameEmbeddedResourceBytes("Microsoft.Xna.Framework.Graphics.Effect.Resources.SpriteEffect.ogl.mgfxo");
 
 		internal static byte[] MultiTextureOverlayBytes => GetFileResourceBytes("Content/nez/effects/MultiTextureOverlay.mgfxo");
 
@@ -72,43 +71,6 @@ namespace Nez
 		internal static byte[] SepiaBytes => GetFileResourceBytes("Content/nez/effects/Sepia.mgfxo");
 
 		internal static byte[] PaletteCyclerBytes => GetFileResourceBytes("Content/nez/effects/PaletteCycler.mgfxo");
-
-
-		/// <summary>
-		/// gets the raw byte[] from an EmbeddedResource
-		/// </summary>
-		/// <returns>The embedded resource bytes.</returns>
-		/// <param name="name">Name.</param>
-		static byte[] GetEmbeddedResourceBytes(string name)
-		{
-			var assembly = typeof(EffectResource).Assembly;
-			using (var stream = assembly.GetManifestResourceStream(name))
-			{
-				using (var ms = new MemoryStream())
-				{
-					stream.CopyTo(ms);
-					return ms.ToArray();
-				}
-			}
-		}
-
-
-		internal static byte[] GetMonoGameEmbeddedResourceBytes(string name)
-		{
-			var assembly = typeof(MathHelper).Assembly;
-			// MG 3.8 decided to change the location of Effecs...sigh.
-			if (!assembly.GetManifestResourceNames().Contains(name))
-				name = name.Replace(".Framework", ".Framework.Platform");
-
-			using (var stream = assembly.GetManifestResourceStream(name))
-			{
-				using (var ms = new MemoryStream())
-				{
-					stream.CopyTo(ms);
-					return ms.ToArray();
-				}
-			}
-		}
 
 
 		/// <summary>

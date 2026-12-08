@@ -1,4 +1,11 @@
+#include "NezCompat.fxh"
+
+#ifdef NEZ_NATIVE
+Texture2D _nezMainTexture : register(t0);
+SamplerState s0 : register(s0);
+#else
 sampler s0;
+#endif
 
 float noise; // 1.0
 
@@ -8,9 +15,9 @@ float rand( float2 co )
 }
 
 
-float4 PixelShaderFunction( float2 coords:TEXCOORD0, in float2 screenPos:VPOS ) : COLOR0
+float4 PixelShaderFunction( float2 coords:TEXCOORD0, NEZ_SCREEN_POSITION ) : NEZ_TARGET0
 {
-    float4 color = tex2D( s0, coords );
+    float4 color = NEZ_SAMPLE(_nezMainTexture, s0, coords );
 
     float diff = ( rand( coords ) - 0.5 ) * noise;
 
@@ -22,10 +29,22 @@ float4 PixelShaderFunction( float2 coords:TEXCOORD0, in float2 screenPos:VPOS ) 
 }
 
 
+#ifdef NEZ_NATIVE
+float4 NezNative_PixelShaderFunction(NezSpriteVertexOutput input) : NEZ_TARGET0
+{
+    return PixelShaderFunction(input.texCoord, input.position);
+}
+#endif
+
 technique Technique1
 {
     pass Pass1
     {
-        PixelShader = compile ps_3_0 PixelShaderFunction();
+        NEZ_SPRITE_VERTEX_SHADER
+#ifdef NEZ_NATIVE
+        PixelShader = compile NEZ_PS3 NezNative_PixelShaderFunction();
+#else
+        PixelShader = compile NEZ_PS3 PixelShaderFunction();
+#endif
     }
 }
