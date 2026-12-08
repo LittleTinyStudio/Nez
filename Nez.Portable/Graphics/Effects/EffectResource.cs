@@ -96,13 +96,9 @@ namespace Nez
 		internal static byte[] GetMonoGameEmbeddedResourceBytes(string name)
 		{
 			var assembly = typeof(MathHelper).Assembly;
-#if FNA
-			name = name.Replace( ".ogl.mgfxo", ".fxb" );
-#else
 			// MG 3.8 decided to change the location of Effecs...sigh.
 			if (!assembly.GetManifestResourceNames().Contains(name))
 				name = name.Replace(".Framework", ".Framework.Platform");
-#endif
 
 			using (var stream = assembly.GetManifestResourceStream(name))
 			{
@@ -123,9 +119,6 @@ namespace Nez
 		/// <param name="path">Path.</param>
 		public static byte[] GetFileResourceBytes(string path)
 		{
-#if FNA
-			path = path.Replace( ".mgfxo", ".fxb" );
-#endif
 
 			byte[] bytes;
 			try

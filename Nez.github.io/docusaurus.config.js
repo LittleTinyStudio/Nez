@@ -1,6 +1,6 @@
 module.exports = {
   title: 'Nez',
-  tagline: 'Nez is a free 2D focused framework that works with MonoGame and FNA ',
+  tagline: 'Nez is a free 2D focused framework that works with MonoGame ',
   url: 'https://prime31.github.io/',
   baseUrl: '/Nez/',
   onBrokenLinks: 'throw',

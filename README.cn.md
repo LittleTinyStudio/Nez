@@ -6,7 +6,7 @@
 [![Join the chat](https://img.shields.io/badge/discord-join-7289DA.svg?logo=discord&longCache=true&style=flat)](https://discord.gg/uFtGHNv)
 [![Website](https://img.shields.io/website?url=https%3A%2F%2Fprime31.github.io%2FNez%2F)](https://prime31.github.io/Nez/)
 
-Nez 是一个基于 MonoGame/FNA 的多功能 2D 游戏框架. 它提供了你制作 2D 游戏的地基. 一些它拥有的特性比如:
+Nez 是一个基于 MonoGame 的多功能 2D 游戏框架. 它提供了你制作 2D 游戏的地基. 一些它拥有的特性比如:
 
 - Scene/Entity/Component 系统,同时拥有组件层级渲染系统
 - 提供高速 broadphase 物理系统查询的 SpatialHash. 尽管你甚至不会看到它的影子, 因为它是在场景幕后工作的, 但是你依然会喜欢上它的接近疯狂的射线碰撞或重叠碰撞检查的速度!
@@ -64,10 +64,10 @@ Setup 构建
 - 创建一个 `Monogame Cross Platform Desktop Project` 项目
 - clone 或者下载这个仓库
 - 向你的解决方案和项目加入 `Nez.Portable/Nez.csproj` 的引用
-  - 如果你使用MonoGame 3.8, 请用`Nez.Portable/Nez.MG38.csproj`代替
+  - 需要 .NET 8 SDK 或更新版本，使用 MonoGame DesktopGL 3.8.6.1。通过 `dotnet build Nez.sln` 构建仓库。
 - 创建你的主游戏类(默认项目里是`Game1.cs`类), 并且继承`Nez.Core`
 
-如果你希望使用任何内建的特效和 PostProcessors 你也要链接 `DefaultContent/effects` 目录到你项目的 `Content/nez/effects` 目录, `DefaultContent/textures` 到 `Content/nez/textures` 同理. 确保你的 Content 构建动作设置了 "复制到输出目录" 属性, 这样它们才会复制到你编译好的游戏里. 例子见 Nez.Samples 项目.
+如果你希望使用任何内建的特效和 PostProcessors 你也要链接 `DefaultContent/MG3.8.1Effects` 目录到你项目的 `Content/nez/effects` 目录, `DefaultContent/textures` 到 `Content/nez/textures` 同理. 确保你的 Content 构建动作设置了 "复制到输出目录" 属性, 这样它们才会复制到你编译好的游戏里. 例子见 Nez.Samples 项目.
 
 注意: 如果你得到了一个 `project.assets.json` 文件缺失的编译错误, 请在Nez根目录运行 `msbuild Nez.sln /t:restore` 以修复它们.
 
@@ -87,27 +87,6 @@ NuGet 包自废弃已经很久了. 源码里有内容很详细很有用的注释
 ==========
 你可以找到一些例子仓库在[这里](https://github.com/prime31/Nez-Samples). 包含很多例子场景, 演示了很多Nez的基本内容. 这个[Youtube 列表](https://www.youtube.com/playlist?list=PLb8LPjN5zpx0ZerxdoVarLKlWJ1_-YD9M)也包含了一些相关的内容.
 
-
-
-使用 FNA 来使用 Nez
-==========
-注意你必须安装所需要的 FNA 本机库, 这是你使用 FNA 来使用 Nez 需要准备做的事:
-
-- clone 这个仓库, 递归地包含子模块
-- 打开Nez的解决方案 (Nez/Nez.sln) 然后构建它. 以让 NuGet 包保持最新.
-- 下载/clone FNA
-- 打开你的游戏项目并且加入 FNA 和 Nez.FNA 的引用
-- (可选) 按需加入 Nez.FNA.ImGui 或 Nez.FNA.FarseerPhysics 的引用
-
-期望的目录结构如下:
-
-- TopLevelFolderHousingEverything
-	- FNA
-	- YourGameProject
-	- Nez
-
-
-或者, 你可以使用提供给 Visual Studio 和 VS Code 的 Nez + FNA 模板在[这里](https://github.com/prime31/FNA-VSCode-Template)
 
 
 ### 鸣谢/贡献

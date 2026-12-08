@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Graphics;
@@ -147,10 +147,8 @@ namespace Nez
 				PreferredBackBufferHeight = height,
 				IsFullScreen = isFullScreen,
 				SynchronizeWithVerticalRetrace = true,
-#if MONOGAME_38
 				HardwareModeSwitch = hardwareModeSwitch,
 				PreferHalfPixelOffset = false
-#endif
 			};
 			graphicsManager.DeviceReset += OnGraphicsDeviceReset;
 			graphicsManager.PreferredDepthStencilFormat = DepthFormat.Depth24Stencil8;
@@ -273,11 +271,6 @@ namespace Nez
 
 			EndDebugUpdate();
 
-#if FNA
-			// MonoGame only updates old-school XNA Components in Update which we dont care about. FNA's core FrameworkDispatcher needs
-			// Update called though so we do so here.
-			FrameworkDispatcher.Update();
-#endif
 		}
 
 		protected override void Draw(GameTime gameTime)
@@ -324,7 +317,7 @@ namespace Nez
 			EndDebugDraw();
 		}
 
-		protected override void OnExiting(object sender, EventArgs args)
+		protected override void OnExiting(object sender, ExitingEventArgs args)
 		{
 			base.OnExiting(sender, args);
 			Emitter.Emit(CoreEvents.Exiting);
@@ -365,9 +358,7 @@ namespace Nez
 		{
 #if DEBUG
 			DebugConsole.Instance.Render();
-#if !FNA
 			drawCalls = GraphicsDevice.Metrics.DrawCount;
-#endif
 #endif
 		}
 

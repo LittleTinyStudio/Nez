@@ -54,11 +54,7 @@ namespace Nez
 				return Path.Combine(docs, "SavedGames", exeName);
 			}
 
-#if FNA
-			return SDL2.SDL.SDL_GetPrefPath( null, exeName );
-#else
 			return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), exeName);
-#endif
 		}
 	}
 }

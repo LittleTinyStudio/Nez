@@ -33,7 +33,7 @@ var tex = content.Load<Texture2D>( Nez.Content.Textures.Scene1.blueBird );
 
 使用 ContentPathGenerator 最大的好处是你将不会错误地指示到一个不存在的资源, 你能在编译时就能检查你的资源路径是否正确. 下面是建立该工具的步骤:
 
-- 复制 ContentPathGenerator.tt 到你的项目根目录(如果你要放在其他地方记得修改文件里的 `sourceFolder` 变量, 比如, 如果使用预编译的XNB文件在一个FNA项目里你需要设置 `sourceFolder = "Content/"`)
+- 复制 ContentPathGenerator.tt 到你的项目根目录(如果你要放在其他地方记得修改文件里的 `sourceFolder` 变量)
 - 在文件属性面板里设置 "Custom Tool" 为 "TextTemplatingFileGenerator"
 - 如果你使用 Visual Studio:   
    - 右键文件, 选择 "Tools" -> "Process T4 Template", 这样这个类就会被生成了

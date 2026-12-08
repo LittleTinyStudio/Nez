@@ -1,4 +1,4 @@
-﻿using ImGuiNET;
+using ImGuiNET;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -10,7 +10,7 @@ using System.Runtime.InteropServices;
 namespace Nez.ImGuiTools
 {
 	/// <summary>
-	/// ImGui renderer for use with XNA-likes (FNA & MonoGame)
+	/// ImGui renderer for MonoGame.
 	/// </summary>
 	public class ImGuiRenderer
 	{
@@ -163,14 +163,6 @@ namespace Nez.ImGuiTools
 
 		#region Setup & Update
 
-#if FNA
-		delegate string GetClipboardTextDelegate();
-		delegate void SetClipboardTextDelegate(IntPtr userData, string txt);
-
-		static void SetClipboardText(IntPtr userData, string txt) => SDL2.SDL.SDL_SetClipboardText(txt);
-
-		static string GetClipboardText() => SDL2.SDL.SDL_GetClipboardText();
-#endif
 
 		/// <summary>
 		/// Maps ImGui keys to XNA keys. We use this later on to tell ImGui what keys were pressed
@@ -179,11 +171,6 @@ namespace Nez.ImGuiTools
 		{
 			var io = ImGui.GetIO();
 
-#if FNA
-			// forward clipboard methods to SDL
-			io.SetClipboardTextFn = Marshal.GetFunctionPointerForDelegate<SetClipboardTextDelegate>(SetClipboardText);
-			io.GetClipboardTextFn = Marshal.GetFunctionPointerForDelegate<GetClipboardTextDelegate>(SDL2.SDL.SDL_GetClipboardText);
-#endif
 
 			_keys.Add(io.KeyMap[(int)ImGuiKey.Tab] = (int)Keys.Tab);
 			_keys.Add(io.KeyMap[(int)ImGuiKey.LeftArrow] = (int)Keys.Left);
@@ -207,7 +194,6 @@ namespace Nez.ImGuiTools
 			_keys.Add(io.KeyMap[(int)ImGuiKey.Z] = (int)Keys.Z);
 
 
-#if !FNA
 			Core.Instance.Window.TextInput += (s, a) =>
 			{
 				if (a.Character == '\t')
@@ -215,14 +201,6 @@ namespace Nez.ImGuiTools
 
 				io.AddInputCharacter(a.Character);
 			};
-#else
-			TextInputEXT.TextInput += c =>
-			{
-				if (c == '\t')
-					return;
-				ImGui.GetIO().AddInputCharacter(c);
-			};
-#endif
 		}
 
 		/// <summary>
@@ -400,7 +378,7 @@ namespace Nez.ImGuiTools
 					{
 						pass.Apply();
 
-#pragma warning disable CS0618 // FNA does not expose an alternative method.
+#pragma warning disable CS0618 // Retained for the current ImGui renderer implementation.
 						Core.GraphicsDevice.DrawIndexedPrimitives(
 							primitiveType: PrimitiveType.TriangleList,
 							baseVertex: vtxOffset,

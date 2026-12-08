@@ -8,7 +8,7 @@
 
 > See partial zh-cn translation at [README.cn.md](./README.cn.md) 部分中文翻译见 [README.cn.md](./README.cn.md)
 
-Nez aims to be a feature-rich 2D framework that sits on top of MonoGame/FNA. It provides a solid base for you to build a 2D game on. Some of the many features it includes are:
+Nez aims to be a feature-rich 2D framework that sits on top of MonoGame. It provides a solid base for you to build a 2D game on. Some of the many features it includes are:
 
 - Scene/Entity/Component system with Component render layer tracking
 - SpatialHash for super fast broadphase physics lookups. You won't ever see it since it works behind the scenes but you'll love it nonetheless since it makes finding everything in your proximity crazy fast via raycasts or overlap checks.
@@ -66,10 +66,10 @@ Setup
 - create a `Monogame Cross Platform Desktop Project`
 - clone or download the Nez repository
 - add the `Nez.Portable/Nez.csproj` project to your solution and add a reference to it in your main project
-  - if you are working with MonoGame 3.8, use `Nez.Portable/Nez.MG38.csproj` instead
+  - Requires .NET 8 SDK or newer and MonoGame DesktopGL 3.8.6.1. Build the repository with `dotnet build Nez.sln`.
 - make your main Game class (`Game1.cs` in a default project) subclass `Nez.Core`
 
-If you intend to use any of the built in Effects or PostProcessors you should also copy or link the `DefaultContent/effects` folder into your projects `Content/nez/effects` folder and the `DefaultContent/textures` folder into `Content/nez/textures`. Be sure to set the Build Action to Content and enable the "Copy to output directory" property so they get copied into your compiled game. See the Nez.Samples csproj for an example on how to do this.
+If you intend to use any of the built in Effects or PostProcessors you should also copy or link the `DefaultContent/MG3.8.1Effects` folder into your projects `Content/nez/effects` folder and the `DefaultContent/textures` folder into `Content/nez/textures`. Be sure to set the Build Action to Content and enable the "Copy to output directory" property so they get copied into your compiled game. See the Nez.Samples csproj for an example on how to do this.
 
 Note: if you get compile errors referencing a missing `project.assets.json` file run `msbuild Nez.sln /t:restore` in the root Nez folder to restore them.
 
@@ -91,28 +91,6 @@ Samples Repository
 You can find the samples repo [here](https://github.com/prime31/Nez-Samples). It contains a variety of sample scenes that demonstrate the basics of getting stuff done with Nez. [This YouTube playlist](https://www.youtube.com/playlist?list=PLb8LPjN5zpx0ZerxdoVarLKlWJ1_-YD9M) also has a few relevant videos.
 
 For reference, you can also access Nez's documentation [here](https://prime31.github.io/Nez/).
-
-
-Using Nez with FNA
-==========
-Note that you have to install the required FNA native libs per the [FNA documentation](https://github.com/FNA-XNA/FNA/wiki/1:-Download-and-Update-FNA). Here is what you need to do to get up and running with Nez + FNA:
-
-- clone this repo recursively
-- open the Nez solution (Nez/Nez.sln) and build it. This will cause the NuGet packages to refresh.
-- download/clone FNA
-- open your game's project and add a reference to FNA and Nez.FNA
-- (optionally) add references to Nez.FNA.ImGui or Nez.FNA.FarseerPhysics if you need them
-
-
-The folder structure the cscproj files expect is something like this:
-
-- TopLevelFolderHousingEverything
-	- FNA
-	- YourGameProject
-	- Nez
-
-
-Alternatively, you can use the Nez + FNA template which works for Visual Studio and VS Code available [here](https://github.com/prime31/FNA-VSCode-Template).
 
 
 ### Acknowledgements/Attributions

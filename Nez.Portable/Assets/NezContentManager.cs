@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading;
 using System.Text;
 using Microsoft.Xna.Framework.Graphics;
@@ -41,21 +41,6 @@ namespace Nez.Systems
 			}
 		}
 
-#if FNA
-		Dictionary<string, object> _loadedAssets;
-		Dictionary<string, object> LoadedAssets
-		{
-			get
-			{
-				if (_loadedAssets == null)
-				{
-					var fieldInfo = ReflectionUtils.GetFieldInfo(typeof(ContentManager), "loadedAssets");
-					_loadedAssets = fieldInfo.GetValue(this) as Dictionary<string, object>;
-				}
-				return _loadedAssets;
-			}
-		}
-#endif
 
 
 		public NezContentManager(IServiceProvider serviceProvider, string rootDirectory) : base(serviceProvider, rootDirectory)
@@ -519,17 +504,6 @@ namespace Nez.Systems
 			{
 				var assembly = GetType().Assembly;
 
-#if FNA
-				// for FNA, we will just search for the file by name since the assembly name will not be known at runtime
-				foreach (var item in assembly.GetManifestResourceNames())
-				{
-					if (item.EndsWith(assetName.Substring(assetName.Length - 20)))
-					{
-						assetName = "nez://" + item;
-						break;
-					}
-				}
-#endif
 				return assembly.GetManifestResourceStream(assetName.Substring(6));
 			}
 

@@ -1,4 +1,4 @@
-﻿using Microsoft.Xna.Framework.Input;
+using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Nez.Systems;
@@ -52,11 +52,7 @@ namespace Nez
 			get { return _maxSupportedGamePads; }
 			set
 			{
-#if FNA
-				_maxSupportedGamePads = Mathf.Clamp( value, 1, 8 );
-#else
 				_maxSupportedGamePads = Mathf.Clamp(value, 1, GamePad.MaximumGamePadCount);
-#endif
 				GamePads = new GamePadData[_maxSupportedGamePads];
 				for (var i = 0; i < _maxSupportedGamePads; i++)
 					GamePads[i] = new GamePadData((PlayerIndex) i);

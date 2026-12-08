@@ -3,7 +3,6 @@ module.exports = {
     'Docusaurus': ['about/introduction','about/Samples'],
     'Getting Started': [
       'getting-started/installation',
-      'getting-started/FNACompat'
     ],
     'Features': [
       'features/Core',
