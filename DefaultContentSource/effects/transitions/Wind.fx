@@ -23,9 +23,10 @@ float rand( float2 co )
 float4 mainPS( float2 texCoord:TEXCOORD0 ) : NEZ_TARGET0
 {
 	float r = rand( floor( float2( 0.0, texCoord.y * _windSegments ) ) );
-	float m = smoothstep( 0.0, -_size, texCoord.x * ( 1.0 - _size ) + _size * r - ( _progress * ( 1.0 + _size ) ) );
-
-	return lerp( NEZ_SAMPLE(_nezMainTexture, s0, texCoord ), float4( 0.0, 0.0, 0.0, 0.0 ), m );
+	float edge = texCoord.x * (1.0 - _size) + _size * r;
+	float coverage = (_progress <= 0.0) ? 0.0 : (_progress >= 1.0) ? 1.0 :
+		smoothstep(0.0, max(_size, 0.00001), _progress * (1.0 + _size) - edge);
+	return NEZ_SAMPLE(_nezMainTexture, s0, texCoord) * (1.0 - coverage);
 }
 
 

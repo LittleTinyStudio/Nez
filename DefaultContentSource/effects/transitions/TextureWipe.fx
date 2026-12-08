@@ -25,17 +25,20 @@ float _opacity; // 0 - 1
 
 
 
+float4 ApplyWipe(float4 scene, float threshold)
+{
+	if (_progress >= 1.0 || (_progress > 0.0 && threshold < _progress))
+		return lerp(scene, float4(_color.rgb * _color.a, _color.a), _opacity);
+
+	return scene;
+}
+
 float4 mainPixel( float2 texCoord:TEXCOORD0 ) : NEZ_TARGET0
 {
 	float4 transit = NEZ_SAMPLE(_transitionTex, _transitionTexSampler, texCoord );
 	float4 color = NEZ_SAMPLE(_nezMainTexture, s0, texCoord );
 
-	// when our transition texture.b is less than progress we just return the color blended based on the opacity
-	if( transit.b < _progress )
-		return lerp( color, _color, _opacity );
-
-	// transition texture.b is > progress so return the texture
-	return color;
+	return ApplyWipe(color, transit.b);
 }
 
 
@@ -44,13 +47,10 @@ float4 wipeWithDistortPixel( float2 texCoord:TEXCOORD0 ) : NEZ_TARGET0
 	float4 transit = NEZ_SAMPLE(_transitionTex, _transitionTexSampler, texCoord );
 
 	// get an offset from the rg channels of the transitionTex. we need it in the -1 - 1 range
-	float2 direction = normalize( ( transit.rg - 0.5 ) * 2 );
-	float4 color = NEZ_SAMPLE(_nezMainTexture, s0, texCoord + _progress * direction );
-
-	if( transit.b < _progress )
-		return lerp( color, _color, _opacity );
-
-	return color;
+	float2 direction = transit.rg * 2.0 - 1.0;
+	direction *= rsqrt(max(dot(direction, direction), 0.00001));
+	float4 color = NEZ_SAMPLE(_nezMainTexture, s0, texCoord + saturate(_progress) * direction);
+	return ApplyWipe(color, transit.b);
 }
 
 

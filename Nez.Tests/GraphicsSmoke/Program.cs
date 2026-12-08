@@ -47,6 +47,7 @@ sealed class GraphicsSmokeGame : Core
         spriteLight.Parameters["_lightTexture"].SetValue(secondTexture);
         spriteLight.Parameters["_multiplicativeFactor"].SetValue(0.5f);
         CheckDraw(texture, target, spriteLight, new Color(64, 0, 0, 128));
+        CheckTransitions(texture, secondTexture, target);
         Clipboard.GetContents(); // Native backends must also resolve the clipboard library.
         Graphics.Instance.Unload();
         Console.WriteLine($"PASS {platform}: 34 effects, embedded font, sprite and effect readback, multiple textures, disposal");
@@ -79,12 +80,52 @@ sealed class GraphicsSmokeGame : Core
         }
     }
 
-    static void CheckDraw(Texture2D texture, RenderTarget2D target, Effect effect, Color expected)
+    static void CheckTransitions(Texture2D scene, Texture2D mask, RenderTarget2D target)
+    {
+        scene.SetData(new[] { Color.Red });
+        mask.SetData(new[] { Color.White });
+
+        using var wind = LoadTransition("Wind");
+        wind.Parameters["_windSegments"].SetValue(100f);
+        wind.Parameters["_size"].SetValue(0f);
+        wind.Parameters["_progress"].SetValue(0f);
+        CheckDraw(scene, target, wind, Color.Red, BlendState.AlphaBlend, Color.Blue);
+        wind.Parameters["_progress"].SetValue(1f);
+        CheckDraw(scene, target, wind, Color.Blue, BlendState.AlphaBlend, Color.Blue);
+
+        using var squares = LoadTransition("Squares");
+        squares.Parameters["_size"].SetValue(Vector2.One);
+        squares.Parameters["_smoothness"].SetValue(0f);
+        squares.Parameters["_color"].SetValue(new Color(255, 0, 0, 128).ToVector4());
+        squares.Parameters["_progress"].SetValue(1f);
+        CheckDraw(scene, target, squares, new Color(128, 0, 127), BlendState.AlphaBlend, Color.Blue);
+
+        using var wipe = LoadTransition("TextureWipe");
+        wipe.Parameters["_transitionTex"].SetValue(mask);
+        wipe.Parameters["_opacity"].SetValue(1f);
+        wipe.Parameters["_color"].SetValue(Color.Black.ToVector4());
+        foreach (var technique in wipe.Techniques)
+        {
+            wipe.CurrentTechnique = technique;
+            wipe.Parameters["_progress"].SetValue(0f);
+            CheckDraw(scene, target, wipe, Color.Red, BlendState.AlphaBlend, Color.Blue);
+            wipe.Parameters["_progress"].SetValue(1f);
+            CheckDraw(scene, target, wipe, Color.Black, BlendState.AlphaBlend, Color.Blue);
+        }
+
+        Console.WriteLine("PASS transition endpoints, mask maximum, and premultiplied cover");
+    }
+
+    static Effect LoadTransition(string name) => new Effect(Core.GraphicsDevice,
+        EffectResource.GetFileResourceBytes($"Content/nez/effects/transitions/{name}.mgfxo"));
+
+    static void CheckDraw(Texture2D texture, RenderTarget2D target, Effect effect, Color expected,
+        BlendState blendState = null, Color? clearColor = null)
     {
         Core.GraphicsDevice.SetRenderTarget(target);
-        Core.GraphicsDevice.Clear(Color.Black);
+        Core.GraphicsDevice.Clear(clearColor ?? Color.Black);
         var batcher = Graphics.Instance.Batcher;
-        batcher.Begin(BlendState.Opaque, SamplerState.PointClamp, DepthStencilState.None,
+        batcher.Begin(blendState ?? BlendState.Opaque, SamplerState.PointClamp, DepthStencilState.None,
             RasterizerState.CullNone, effect, Matrix.Identity);
         batcher.Draw(texture, new Rectangle(0, 0, 8, 8), Color.White);
         batcher.End();

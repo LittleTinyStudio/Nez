@@ -112,7 +112,7 @@ namespace Nez
 		public override void Render(Batcher batcher)
 		{
 			Core.GraphicsDevice.SetRenderTarget(null);
-			batcher.Begin(BlendState.NonPremultiplied, Core.DefaultSamplerState, DepthStencilState.None, null, _squaresEffect);
+			batcher.Begin(BlendState.AlphaBlend, Core.DefaultSamplerState, DepthStencilState.None, null, _squaresEffect);
 
 			// we only render the previousSceneRender while populating the squares
 			if (!_isNewSceneLoaded)

@@ -23,6 +23,8 @@ namespace Nez.Samples
         
 		ScreenSpaceRenderer _screenSpaceRenderer;
 		static bool _needsFullRenderSizeForUi;
+		static string _selectedTransition = "Fade";
+		static bool _transitionInProgress;
 
 
 		public SampleScene(bool addExcludeRenderer = true, bool needsFullRenderSizeForUi = false)
@@ -91,8 +93,16 @@ namespace Nez.Samples
             checkbox.OnChanged += enabled => Core.DebugRenderEnabled = enabled;
             checkbox.IsChecked = Core.DebugRenderEnabled;
 
+			_table.Row().SetPadTop(8);
+			_table.Add(new Label("Transition", new LabelStyle())).Left();
 			_table.Row();
+			var transitionSelect = new SelectBox<string>(Skin.CreateDefaultSkin());
+			transitionSelect.SetItems("Fade", "Wind", "Squares", "Texture Wipe");
+			transitionSelect.SetSelected(_selectedTransition);
+			transitionSelect.OnChanged += value => _selectedTransition = value;
+			_table.Add(transitionSelect).SetFillX().SetMinHeight(26);
 
+			_table.Row().SetPadTop(8);
 			_table.Add(sampleScenes).SetAlign(Align.Top);
 
 			sampleScenes.Row();
@@ -114,16 +124,22 @@ namespace Nez.Samples
 					{
 						var sampleAttr = attr as SampleSceneAttribute;
 						var button = sampleScenes.Add(new TextButton(sampleAttr.ButtonName, buttonStyle)).SetFillX()
-							.SetMinHeight(30).GetElement<TextButton>();
+							.SetMinHeight(26).GetElement<TextButton>();
                         button.OnClicked += butt =>
 						{
+							if (_transitionInProgress)
+								return;
+
 							// stop all tweens in case any demo scene started some up
 							TweenManager.StopAllTweens();
 							Core.GetGlobalManager<ImGuiManager>()?.SetEnabled(false);
-							Core.StartSceneTransition(new FadeTransition(() => Activator.CreateInstance(type) as Scene));
+							var transition = CreateTransition(() => (Scene)Activator.CreateInstance(type));
+							transition.OnTransitionCompleted += () => _transitionInProgress = false;
+							Core.StartSceneTransition(transition);
+							_transitionInProgress = true;
 						};
 
-						sampleScenes.Row().SetPadTop(10);
+						sampleScenes.Row().SetPadTop(4);
 
 						// optionally add instruction text for the current scene
 						if (sampleAttr.InstructionText != null && type == GetType())
@@ -133,6 +149,17 @@ namespace Nez.Samples
 			}
 
 			
+		}
+
+		static SceneTransition CreateTransition(Func<Scene> loadScene)
+		{
+			return _selectedTransition switch
+			{
+				"Wind" => new WindTransition(loadScene),
+				"Squares" => new SquaresTransition(loadScene),
+				"Texture Wipe" => new TextureWipeTransition(loadScene),
+				_ => new FadeTransition(loadScene)
+			};
 		}
 
 		void AddInstructionText(string text)

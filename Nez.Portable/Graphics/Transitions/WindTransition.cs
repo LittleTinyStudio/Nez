@@ -78,7 +78,7 @@ namespace Nez
 		public override void Render(Batcher batcher)
 		{
 			Core.GraphicsDevice.SetRenderTarget(null);
-			batcher.Begin(BlendState.NonPremultiplied, Core.DefaultSamplerState, DepthStencilState.None, null, _windEffect);
+			batcher.Begin(BlendState.AlphaBlend, Core.DefaultSamplerState, DepthStencilState.None, null, _windEffect);
 			batcher.Draw(PreviousSceneRender, _destinationRect, Color.White);
 			batcher.End();
 		}

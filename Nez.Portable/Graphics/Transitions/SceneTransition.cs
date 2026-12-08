@@ -205,11 +205,17 @@ namespace Nez
 			var end = reverseDirection ? customStart : customEnd;
 			var progressParam = effect.Parameters["_progress"];
 
+			if (duration <= 0f)
+			{
+				progressParam.SetValue(end);
+				yield break;
+			}
+
 			var elapsed = 0f;
 			while (elapsed < duration)
 			{
-				elapsed += Time.DeltaTime;
-				var step = Lerps.Ease(easeType, start, end, elapsed, duration);
+				elapsed = Math.Min(elapsed + Time.DeltaTime, duration);
+				var step = elapsed < duration ? Lerps.Ease(easeType, start, end, elapsed, duration) : end;
 				progressParam.SetValue(step);
 
 				yield return null;
