@@ -1,5 +1,4 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework;
 using Nez.Textures;
 
 
@@ -53,14 +52,6 @@ namespace Nez
 			_lightsRenderTexture.Dispose();
 
 			base.Unload();
-		}
-
-		public override void Process(RenderTarget2D source, RenderTarget2D destination)
-		{
-			Core.GraphicsDevice.SetRenderTarget(destination);
-			Graphics.Instance.Batcher.Begin(effect: Effect);
-			Graphics.Instance.Batcher.Draw(source, new Rectangle(0, 0, destination.Width, destination.Height), Color.White);
-			Graphics.Instance.Batcher.End();
 		}
 
 		public override void OnSceneBackBufferSizeChanged(int newWidth, int newHeight)

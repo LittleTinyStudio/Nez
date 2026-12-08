@@ -16,6 +16,9 @@ namespace Nez.Samples
 		SpriteLightPostProcessor _spriteLightPostProcessor;
 		RenderLayerRenderer _lightRenderer;
 
+		public SpriteLightsScene() : base(addExcludeRenderer: false)
+		{
+		}
 		public override void Initialize()
 		{
 			base.Initialize();
@@ -44,8 +47,8 @@ namespace Nez.Samples
 			entity.Position = new Vector2(Screen.Width / 4, Screen.Height / 8);
 
 
-			var lightTex = Content.LoadTexture(Nez.Content.SpriteLights.Spritelight);
-			var pixelLightTex = Content.LoadTexture(Nez.Content.SpriteLights.Pixelspritelight);
+			var lightTex = Content.LoadTexture(Nez.Content.SpriteLights.Spritelight, premultiplyAlpha: true);
+			var pixelLightTex = Content.LoadTexture(Nez.Content.SpriteLights.Pixelspritelight, premultiplyAlpha: true);
 
 			AddSpriteLight(lightTex, new Vector2(50, 50), 2);
 			AddSpriteLight(lightTex, Screen.Center, 3);
@@ -103,7 +106,7 @@ namespace Nez.Samples
 				.GetElement<TextButton>();
 			button.OnClicked += butt =>
 			{
-				var lightTex = Content.LoadTexture(Nez.Content.SpriteLights.Spritelight);
+				var lightTex = Content.LoadTexture(Nez.Content.SpriteLights.Spritelight, premultiplyAlpha: true);
 				var position = new Vector2(Random.Range(0, Screen.Width), Random.Range(0, Screen.Height));
 				AddSpriteLight(lightTex, position, Random.Range(2f, 3f));
 			};

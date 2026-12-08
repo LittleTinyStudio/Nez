@@ -26,7 +26,7 @@ float4 PixelShaderFunction( float2 coords:TEXCOORD0 ) : NEZ_TARGET0
     float4 base = NEZ_SAMPLE(_nezMainTexture, s0, coords );
 	float4 lights = NEZ_SAMPLE(_lightTexture, _lightTextureSampler, coords );
 
-    return lights * base * _multiplicativeFactor;
+    return float4(base.rgb * lights.rgb * _multiplicativeFactor, base.a);
 }
 
 

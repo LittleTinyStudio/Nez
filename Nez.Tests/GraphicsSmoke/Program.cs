@@ -40,6 +40,13 @@ sealed class GraphicsSmokeGame : Core
         using var multiply = new Effect(Core.GraphicsDevice, EffectResource.GetFileResourceBytes("Content/nez/effects/MultiTexture.mgfxo"));
         multiply.Parameters["_secondTexture"].SetValue(secondTexture);
         CheckDraw(texture, target, multiply, Color.Black);
+        using var spriteLight = new Effect(Core.GraphicsDevice,
+            EffectResource.GetFileResourceBytes("Content/nez/effects/SpriteLightMultiply.mgfxo"));
+        texture.SetData(new[] { new Color(128, 0, 0, 128) });
+        secondTexture.SetData(new[] { new Color(255, 0, 0, 255) });
+        spriteLight.Parameters["_lightTexture"].SetValue(secondTexture);
+        spriteLight.Parameters["_multiplicativeFactor"].SetValue(0.5f);
+        CheckDraw(texture, target, spriteLight, new Color(64, 0, 0, 128));
         Clipboard.GetContents(); // Native backends must also resolve the clipboard library.
         Graphics.Instance.Unload();
         Console.WriteLine($"PASS {platform}: 34 effects, embedded font, sprite and effect readback, multiple textures, disposal");
