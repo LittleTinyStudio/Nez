@@ -45,11 +45,11 @@ Native effects target Shader Model 6 and use the `NEZ_NATIVE` define. `NezCompat
 This test requires a graphics device and an interactive desktop. It loads all 34 effects, draws every technique into render targets, initializes the default font, checks sprite/effect pixel readback and multiple texture bindings, reads the clipboard without modifying it, and disposes graphics resources.
 
 ```powershell
-dotnet build Tests/GraphicsSmoke/GraphicsSmoke.csproj -p:MonoGamePlatform=DesktopVK
-dotnet Tests/GraphicsSmoke/bin/Debug/DesktopVK/GraphicsSmoke.dll
+dotnet build Nez.Tests/GraphicsSmoke/GraphicsSmoke.csproj -p:MonoGamePlatform=DesktopVK
+dotnet Nez.Tests/GraphicsSmoke/bin/Debug/DesktopVK/GraphicsSmoke.dll
 
-dotnet build Tests/GraphicsSmoke/GraphicsSmoke.csproj -p:MonoGamePlatform=WindowsDX12
-dotnet Tests/GraphicsSmoke/bin/Debug/WindowsDX12/GraphicsSmoke.dll
+dotnet build Nez.Tests/GraphicsSmoke/GraphicsSmoke.csproj -p:MonoGamePlatform=WindowsDX12
+dotnet Nez.Tests/GraphicsSmoke/bin/Debug/WindowsDX12/GraphicsSmoke.dll
 ```
 
 Vulkan needs a compatible driver; Direct3D 12 requires compatible Windows hardware and drivers. Successful compilation alone does not validate rendering on a target device.

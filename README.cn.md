@@ -86,6 +86,8 @@ Nez 提供 OpenGL、Vulkan 和 Direct3D 12 的 Shader。游戏及其项目引用
 
 一些例子的仓库
 ==========
+迁移后的示例已包含在 [Nez.Samples](Nez.Samples/README.md) 和 `Nez.sln` 中，可用 `dotnet run --project Nez.Samples/Nez.Samples.csproj` 启动，支持当前配置的 OpenGL、Vulkan 和 Direct3D 12 后端。
+
 你可以找到一些例子仓库在[这里](https://github.com/prime31/Nez-Samples). 包含很多例子场景, 演示了很多Nez的基本内容. 这个[Youtube 列表](https://www.youtube.com/playlist?list=PLb8LPjN5zpx0ZerxdoVarLKlWJ1_-YD9M)也包含了一些相关的内容.
 
 

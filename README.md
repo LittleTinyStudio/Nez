@@ -89,6 +89,8 @@ If you are developing a mobile application you will need to enable touch input b
 
 Samples Repository
 ==========
+The migrated samples are included in [Nez.Samples](Nez.Samples/README.md) and `Nez.sln`. Run them with `dotnet run --project Nez.Samples/Nez.Samples.csproj`. They use the current framework and support all three configured graphics backends.
+
 You can find the samples repo [here](https://github.com/prime31/Nez-Samples). It contains a variety of sample scenes that demonstrate the basics of getting stuff done with Nez. [This YouTube playlist](https://www.youtube.com/playlist?list=PLb8LPjN5zpx0ZerxdoVarLKlWJ1_-YD9M) also has a few relevant videos.
 
 For reference, you can also access Nez's documentation [here](https://prime31.github.io/Nez/).

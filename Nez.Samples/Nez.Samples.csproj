@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>Nez.Samples</RootNamespace>
+    <ApplicationIcon>Icon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Nez.Portable/Nez.csproj" />
+    <ProjectReference Include="../Nez.FarseerPhysics/Nez.FarseerPhysics.csproj" />
+    <ProjectReference Include="../Nez.ImGui/Nez.ImGui.csproj" />
+    <Compile Include="../Nez.Portable/Graphics/SVG/Shapes/Paths/SvgPathBuilder.cs" Link="Shared/SvgPathBuilder.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content/**/*" Exclude="Content/**/*.fx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="../DefaultContent/textures/**/*">
+      <Link>Content/nez/textures/%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+</Project>
