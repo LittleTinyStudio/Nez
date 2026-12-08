@@ -69,7 +69,12 @@ namespace Nez.Samples
 		void SetupSceneSelector()
 		{
 			_table = Canvas.Stage.AddElement(new Table());
-            var sampleScenes = new Table().PadRight(5);
+			var skin = Skin.CreateDefaultSkin();
+			var sampleScenes = new Table().Top().PadRight(5);
+			var sceneScroll = new ScrollPane(sampleScenes, skin)
+				.SetScrollingDisabled(true, false)
+				.SetOverscroll(false, false)
+				.SetFadeScrollBars(false);
 
 			_table.SetFillParent(true).Right().Top();
 
@@ -81,7 +86,7 @@ namespace Nez.Samples
             _table.Add(new TextButton("Toggle Scene List", topButtonStyle)).SetFillX().SetMinHeight(30)
 				.GetElement<Button>().OnClicked += butt =>
             {
-                sampleScenes.SetIsVisible(!sampleScenes.IsVisible());
+				sceneScroll.SetIsVisible(!sceneScroll.IsVisible());
             };
 
 			_table.Row().SetPadTop(10);
@@ -96,14 +101,14 @@ namespace Nez.Samples
 			_table.Row().SetPadTop(8);
 			_table.Add(new Label("Transition", new LabelStyle())).Left();
 			_table.Row();
-			var transitionSelect = new SelectBox<string>(Skin.CreateDefaultSkin());
+			var transitionSelect = new SelectBox<string>(skin);
 			transitionSelect.SetItems("Fade", "Wind", "Squares", "Texture Wipe");
 			transitionSelect.SetSelected(_selectedTransition);
 			transitionSelect.OnChanged += value => _selectedTransition = value;
 			_table.Add(transitionSelect).SetFillX().SetMinHeight(26);
 
 			_table.Row().SetPadTop(8);
-			_table.Add(sampleScenes).SetAlign(Align.Top);
+			_table.Add(sceneScroll).SetMinHeight(0).SetExpandY().SetFillY().SetFillX();
 
 			sampleScenes.Row();
             sampleScenes.Add(new Label("Samples", new LabelStyle())).SetFillX().SetMinHeight(30);
