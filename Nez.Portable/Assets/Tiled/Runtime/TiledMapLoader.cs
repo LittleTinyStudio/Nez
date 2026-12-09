@@ -16,7 +16,7 @@ namespace Nez.Tiled
 
 		public static TmxMap LoadTmxMap(this TmxMap map, string filepath, NezContentManager contentManager = null)
 		{
-			using (var stream = TitleContainer.OpenStream(filepath))
+			using (var stream = ContentFiles.OpenStream(filepath))
 			{
 				var xDoc = XDocument.Load(stream);
 				map.TmxDirectory = Path.GetDirectoryName(filepath);
@@ -155,7 +155,7 @@ namespace Nez.Tiled
 				source = Path.Combine(tmxDir, source);
 
 				// Everything else is in the TSX file
-				using (var stream = TitleContainer.OpenStream(source))
+				using (var stream = ContentFiles.OpenStream(source))
 				{
 					var xDocTileset = XDocument.Load(stream);
 
@@ -480,7 +480,7 @@ namespace Nez.Tiled
 				template = Path.Combine(map.TmxDirectory, template);
 
 				// Everything else is in the TX file
-				using (var stream = TitleContainer.OpenStream(template))
+				using (var stream = ContentFiles.OpenStream(template))
 				{
 					var xDocTemplate = XDocument.Load(stream);
 
@@ -828,7 +828,7 @@ namespace Nez.Tiled
 				}
 				else
 				{
-					using (var stream = TitleContainer.OpenStream(image.Source))
+					using (var stream = ContentFiles.OpenStream(image.Source))
 						image.Texture = Texture2D.FromStream(Core.GraphicsDevice, stream);
 				}
 			}

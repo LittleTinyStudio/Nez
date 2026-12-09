@@ -4,6 +4,7 @@
     <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
     <MonoGamePlatform Condition="'$(MonoGamePlatform)' == ''">DesktopGL</MonoGamePlatform>
     <MonoGameVersion>3.8.6.1</MonoGameVersion>
+    <NezLz4Version>1.3.8</NezLz4Version>
     <MSBuildProjectExtensionsPath>obj\$(MSBuildProjectName)\$(MonoGamePlatform)\</MSBuildProjectExtensionsPath>
     <IntermediateOutputPath>obj\$(MSBuildProjectName)\$(MonoGamePlatform)\$(Configuration)\</IntermediateOutputPath>
     <OutputPath>bin\$(Configuration)\$(MonoGamePlatform)\</OutputPath>

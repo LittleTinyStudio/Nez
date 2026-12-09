@@ -3,4 +3,39 @@
     <Error Condition="'$(MonoGamePlatform)' != 'DesktopGL' and '$(MonoGamePlatform)' != 'DesktopVK' and '$(MonoGamePlatform)' != 'WindowsDX12'"
            Text="MonoGamePlatform must be DesktopGL, DesktopVK, or WindowsDX12." />
   </Target>
+
+  <ItemGroup Condition="'$(NezPackContent)' == 'true' and ('$(OutputType)' == 'Exe' or '$(OutputType)' == 'WinExe') and '$(MSBuildProjectName)' != 'Nez.Pak'">
+    <ProjectReference Include="$(MSBuildThisFileDirectory)Nez.Tools/Nez.Pak/Nez.Pak.csproj"
+                      ReferenceOutputAssembly="false" Private="false"
+                      OutputItemType="_NezPakTool"
+                      GlobalPropertiesToRemove="RuntimeIdentifier;SelfContained;PublishSelfContained;PublishSingleFile;PublishTrimmed;PublishReadyToRun;PublishAot" />
+  </ItemGroup>
+
+  <Target Name="PackNezPublishContent"
+          BeforeTargets="_ComputeFilesToBundle;_GetCurrentAndPriorPublishFileWrites"
+          Condition="'$(NezPackContent)' == 'true' and ('$(OutputType)' == 'Exe' or '$(OutputType)' == 'WinExe') and '$(MSBuildProjectName)' != 'Nez.Pak'">
+    <ItemGroup>
+      <_NezPakAssets Include="@(ResolvedFileToPublish)"
+                     Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('%(ResolvedFileToPublish.RelativePath)', '(?i)^Content[/\\]'))" />
+      <_NezPakLooseFiles Include="@(NezPakLooseFile)" RelativePath="%(NezPakLooseFile.Identity)" />
+      <_NezPakAssets Remove="@(_NezPakLooseFiles)" MatchOnMetadata="RelativePath" MatchOnMetadataOptions="PathLike" />
+    </ItemGroup>
+    <PropertyGroup Condition="'@(_NezPakAssets)' != ''">
+      <_NezPakManifest>$(IntermediateOutputPath)NezPakAssets.txt</_NezPakManifest>
+      <_NezPakOutput>$(IntermediateOutputPath)Content.pak</_NezPakOutput>
+      <_NezPakDotNet Condition="'$(DOTNET_HOST_PATH)' != ''">$(DOTNET_HOST_PATH)</_NezPakDotNet>
+      <_NezPakDotNet Condition="'$(_NezPakDotNet)' == ''">dotnet</_NezPakDotNet>
+    </PropertyGroup>
+    <Error Condition="'@(_NezPakAssets)' != '' and '@(_NezPakTool)' == ''"
+           Text="The Nez PAK tool was not built. Restore and build with NezPackContent=true before publishing with --no-build." />
+    <WriteLinesToFile Condition="'@(_NezPakAssets)' != ''" File="$(_NezPakManifest)" Overwrite="true"
+                      Lines="@(_NezPakAssets->'%(RelativePath)%09%(FullPath)')" />
+    <Exec Condition="'@(_NezPakAssets)' != ''"
+          Command="&quot;$(_NezPakDotNet)&quot; &quot;@(_NezPakTool->'%(FullPath)')&quot; &quot;$(_NezPakManifest)&quot; &quot;$(_NezPakOutput)&quot;" />
+    <ItemGroup Condition="'@(_NezPakAssets)' != ''">
+      <ResolvedFileToPublish Remove="@(_NezPakAssets)" MatchOnMetadata="RelativePath" MatchOnMetadataOptions="PathLike" />
+      <ResolvedFileToPublish Include="$(_NezPakOutput)" RelativePath="Content.pak"
+                             CopyToPublishDirectory="Always" ExcludeFromSingleFile="true" />
+    </ItemGroup>
+  </Target>
 </Project>

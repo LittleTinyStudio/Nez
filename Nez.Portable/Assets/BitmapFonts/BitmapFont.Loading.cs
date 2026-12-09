@@ -59,10 +59,11 @@ namespace Nez.BitmapFonts
 			if (string.IsNullOrEmpty(filename))
 				throw new ArgumentNullException(nameof(filename));
 
-			if (!File.Exists(filename))
+			var packedStream = ContentFiles.TryOpenPacked(filename);
+			if (packedStream == null && !File.Exists(filename))
 				throw new FileNotFoundException(string.Format("Cannot find file '{0}'.", filename), filename);
 
-			using (var stream = File.OpenRead(filename))
+			using (var stream = packedStream ?? File.OpenRead(filename))
 				Load(stream);
 
 			BitmapFontLoader.QualifyResourcePaths(this, Path.GetDirectoryName(filename));
@@ -318,7 +319,7 @@ namespace Nez.BitmapFonts
 			Textures = new Texture2D[Pages.Length];
 			for (var i = 0; i < Textures.Length; i++)
 			{
-				using (var stream = TitleContainer.OpenStream(Pages[i].Filename))
+				using (var stream = ContentFiles.OpenStream(Pages[i].Filename))
 					Textures[i] = premultiplyAlpha ? TextureUtils.TextureFromStreamPreMultiplied(stream) : Texture2D.FromStream(Core.GraphicsDevice, stream);
 			}
 		}

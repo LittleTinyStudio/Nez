@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using Microsoft.Xna.Framework;
 
 
 namespace Nez
@@ -85,12 +84,12 @@ namespace Nez
 			byte[] bytes;
 			try
 			{
-				using (var stream = TitleContainer.OpenStream(path))
+				using (var stream = ContentFiles.OpenStream(path))
 				{
 					if (stream.CanSeek)
 					{
 						bytes = new byte[stream.Length];
-						stream.Read(bytes, 0, bytes.Length);
+					stream.ReadExactly(bytes);
 					}
 					else
 					{

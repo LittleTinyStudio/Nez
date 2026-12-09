@@ -36,6 +36,23 @@ dotnet Nez.Samples/bin/Debug/DesktopGL/Nez.Samples.dll --smoke-test
 
 This checks loading, updating, drawing, and scene cleanup. It does not exercise every interactive control or prove that all visuals are correct.
 
+## Publish with Content.pak
+
+```powershell
+dotnet publish Nez.Samples/Nez.Samples.csproj -c Release -p:NezPackContent=true -o .build/publish-pak
+dotnet .build/publish-pak/Nez.Samples.dll --smoke-test
+```
+
+The publish step packs the files scheduled for publishing under `Content/` into `Content.pak` beside the application. It compresses assets individually with LZ4 and stores the original bytes when compression would increase the size. The executable, dependencies, and files outside `Content/` are published as usual. Use the same `MonoGamePlatform` option as for regular builds.
+
+Nez loads assets on demand from the PAK, with loose files as a fallback. Use `Scene.Content` or `Core.Content` for Nez loaders, and `ContentFiles.OpenStream` or `ContentFiles.GetFiles` for custom asset loading. If a library needs a physical path for an asset, declare that asset's publish-relative path in your game project:
+
+```xml
+<ItemGroup>
+  <NezPakLooseFile Include="Content/Music/theme.ogg" />
+</ItemGroup>
+```
+
 ## Attribution and asset notice
 
 Source code retains the original MIT license in [LICENSE](LICENSE).

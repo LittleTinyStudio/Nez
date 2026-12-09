@@ -5,6 +5,7 @@ using System.Reflection;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Nez;
+using Nez.BitmapFonts;
 
 using var game = new GraphicsSmokeGame();
 game.Run();
@@ -18,13 +19,13 @@ sealed class GraphicsSmokeGame : Core
         base.Initialize(); // Exercises the embedded font and backend-specific stock SpriteEffect.
         var platform = Assembly.GetExecutingAssembly().GetCustomAttributes<AssemblyMetadataAttribute>()
             .Single(attribute => attribute.Key == "MonoGamePlatform").Value;
-        var files = Directory.GetFiles(Path.Combine(AppContext.BaseDirectory, "Content/nez/effects"),
-            "*.mgfxo", SearchOption.AllDirectories);
+        Core.Content.Load<BitmapFont>("SmokeTestFont");
+        var files = ContentFiles.GetFiles("Content/nez/effects", "*.mgfxo", recursive: true);
         if (files.Length != 34)
             throw new Exception($"Expected 34 effects, found {files.Length}");
         foreach (var file in files)
         {
-            using var effect = new Effect(Core.GraphicsDevice, File.ReadAllBytes(file));
+            using var effect = new Effect(Core.GraphicsDevice, EffectResource.GetFileResourceBytes(file));
         }
 
         using var texture = new Texture2D(Core.GraphicsDevice, 1, 1);
@@ -50,7 +51,7 @@ sealed class GraphicsSmokeGame : Core
         CheckTransitions(texture, secondTexture, target);
         Clipboard.GetContents(); // Native backends must also resolve the clipboard library.
         Graphics.Instance.Unload();
-        Console.WriteLine($"PASS {platform}: 34 effects, embedded font, sprite and effect readback, multiple textures, disposal");
+        Console.WriteLine($"PASS {platform}: 34 effects, embedded and external XNB fonts, sprite and effect readback, multiple textures, disposal");
         Core.Exit();
     }
 
@@ -58,7 +59,7 @@ sealed class GraphicsSmokeGame : Core
     {
         foreach (var file in files)
         {
-            using var effect = new Effect(Core.GraphicsDevice, File.ReadAllBytes(file));
+            using var effect = new Effect(Core.GraphicsDevice, EffectResource.GetFileResourceBytes(file));
             foreach (var parameter in effect.Parameters)
             {
                 if (parameter.ParameterType == EffectParameterType.Texture2D ||

@@ -32,7 +32,8 @@ namespace Nez.Samples
 				.AppendFlags(FSDebugView.DebugViewFlags.ContactPoints);
 
 			// load up the SVG document. This particular SVG only has one group so we can fetch it straight away
-			var svgDoc = SvgDocument.Open(TitleContainer.OpenStream("Content/SVG/farseer-svg.svg"));
+			using var stream = ContentFiles.OpenStream("Content/SVG/farseer-svg.svg");
+			var svgDoc = SvgDocument.Open(stream);
 			var svgGroup = svgDoc.Groups[0];
 
 			// rectangles

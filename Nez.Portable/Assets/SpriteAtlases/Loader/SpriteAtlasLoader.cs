@@ -15,7 +15,7 @@ namespace Nez.Sprites
 		public static SpriteAtlas ParseSpriteAtlas(string dataFile, bool premultiplyAlpha = false)
 		{
 			var spriteAtlas = ParseSpriteAtlasData(dataFile);
-			using (var stream = TitleContainer.OpenStream(dataFile.Replace(".atlas", ".png")))
+			using (var stream = ContentFiles.OpenStream(dataFile.Replace(".atlas", ".png")))
 				return spriteAtlas.AsSpriteAtlas(premultiplyAlpha ? TextureUtils.TextureFromStreamPreMultiplied(stream) : Texture2D.FromStream(Core.GraphicsDevice, stream));
 		}
 
@@ -31,7 +31,7 @@ namespace Nez.Sprites
 			var commaSplitter = new char[] { ',' };
 
 			string line = null;
-			using (var streamFile = File.OpenRead(dataFile))
+			using (var streamFile = ContentFiles.TryOpenPacked(dataFile) ?? File.OpenRead(dataFile))
 			{
 				using (var stream = new StreamReader(streamFile))
 				{

@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Reflection;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -32,7 +31,7 @@ namespace Nez.Samples
 
 		public override void OnAddedToEntity()
 		{
-			_particleConfigs = Directory.GetFiles("Content/ParticleDesigner", "*.pex");
+			_particleConfigs = ContentFiles.GetFiles("Content/ParticleDesigner", "*.pex");
 			if (_particleConfigs.Length > 20)
 				_currentParticleSystem = 20;
 			LoadParticleSystem();

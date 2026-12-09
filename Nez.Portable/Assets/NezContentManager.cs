@@ -52,6 +52,12 @@ namespace Nez.Systems
 		public NezContentManager() : base(((Game)Core._instance).Services, ((Game)Core._instance).Content.RootDirectory)
 		{}
 
+		protected override Stream OpenStream(string assetName)
+		{
+			var path = Path.Combine(RootDirectory, assetName + ".xnb");
+			return ContentFiles.TryOpenPacked(path) ?? base.OpenStream(assetName);
+		}
+
 		#region Strongly Typed Loaders
 
 		/// <summary>
@@ -71,7 +77,7 @@ namespace Nez.Systems
 					return tex;
 			}
 
-			using (var stream = Path.IsPathRooted(name) ? File.OpenRead(name) : TitleContainer.OpenStream(name))
+			using (var stream = ContentFiles.OpenStream(name))
 			{
 				var texture = premultiplyAlpha ? TextureUtils.TextureFromStreamPreMultiplied(stream) : Texture2D.FromStream(Core.GraphicsDevice, stream);
 				texture.Name = name;
@@ -101,7 +107,7 @@ namespace Nez.Systems
 				}
 			}
 
-			using (var stream = Path.IsPathRooted(name) ? File.OpenRead(name) : TitleContainer.OpenStream(name))
+			using (var stream = ContentFiles.OpenStream(name))
 			{
 				var sfx = SoundEffect.FromStream(stream);
 				LoadedAssets[name] = sfx;
@@ -220,7 +226,7 @@ namespace Nez.Systems
 					return json;
 			}
 
-			using (var stream = Path.IsPathRooted(name) ? File.OpenRead(name) : TitleContainer.OpenStream(name))
+			using (var stream = ContentFiles.OpenStream(name))
 			{
 				using (var reader = new StreamReader(stream))
 				{

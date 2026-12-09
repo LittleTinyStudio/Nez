@@ -23,7 +23,9 @@ namespace Nez.BitmapFonts
 				throw new Exception(
 					$"Found multiple textures in font file {filename}. Only single texture fonts are supported.");
 
-			var texture = Texture2D.FromStream(Core.GraphicsDevice, File.OpenRead(fontData.Pages[0].Filename));
+			var texturePath = fontData.Pages[0].Filename;
+			using var stream = ContentFiles.TryOpenPacked(texturePath) ?? File.OpenRead(texturePath);
+			var texture = Texture2D.FromStream(Core.GraphicsDevice, stream);
 			return LoadSpriteFontFromBitmapFont(fontData, texture);
 		}
 

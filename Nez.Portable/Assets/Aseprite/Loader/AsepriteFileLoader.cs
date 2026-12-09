@@ -85,7 +85,7 @@ namespace Nez.Aseprite
 		/// </exception>
 		public static AsepriteFile Load(string name, bool premultiplyAlpha = false)
 		{
-			using (var stream = TitleContainer.OpenStream(name))
+			using (var stream = ContentFiles.OpenStream(name))
 			{
 				using (BinaryReader reader = new BinaryReader(stream))
 				{
@@ -117,7 +117,7 @@ namespace Nez.Aseprite
 		{
 			file = null;
 
-			using (var stream = TitleContainer.OpenStream(name))
+			using (var stream = ContentFiles.OpenStream(name))
 			{
 				try
 				{

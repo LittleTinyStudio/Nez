@@ -37,6 +37,7 @@
         <PackageReference Include="MonoGame.Framework.DesktopGL" Version="$(MonoGameVersion)" Condition="'$(MonoGamePlatform)' == 'DesktopGL'" />
         <PackageReference Include="MonoGame.Framework.Native" Version="$(MonoGameVersion)" Condition="'$(MonoGamePlatform)' != 'DesktopGL'" />
         <PackageReference Include="System.Drawing.Common" Version="5.0.3" />
+        <PackageReference Include="K4os.Compression.LZ4" Version="$(NezLz4Version)" />
     </ItemGroup>
 
     <ItemGroup Condition="'$(MonoGamePlatform)' == 'DesktopVK'">
