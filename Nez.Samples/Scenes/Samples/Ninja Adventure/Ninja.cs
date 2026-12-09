@@ -14,20 +14,22 @@ namespace Nez.Samples
 		internal int Health { get; private set; } = MaxHealth;
 		internal event Action<int> HealthChanged;
 
-		enum Animations
-		{
-			WalkUp,
-			WalkDown,
-			WalkRight,
-			WalkLeft
-		}
+		const float BurstChargeTime = 0.6f;
+		internal event Action ShotChanged;
+		internal string ShotStatus => _shot != NinjaShot.Burst ? _shot.ToString()
+			: _charge >= BurstChargeTime ? "Burst ready - release"
+			: _charge > 0 ? "Burst charging" : "Burst - hold to charge";
 
 		SpriteAnimator _animator;
 
 		SubpixelVector2 _subpixelV2 = new SubpixelVector2();
 		Mover _mover;
 		float _moveSpeed = 100f;
-		Vector2 _projectileVelocity = new Vector2(175);
+		Vector2 _facing = Vector2.UnitX;
+		Vector2 _lastAim;
+		NinjaShot _shot;
+		float _shotCooldown;
+		float _charge;
 
 		VirtualButton _fireInput;
 		VirtualIntegerAxis _xAxisInput;
@@ -96,7 +98,11 @@ namespace Nez.Samples
 			_animator.Color = Color.IndianRed;
 			_hurtTime = Health == 0 ? 0.75f : 0.2f;
 			if (Health == 0)
+			{
 				_animator.Pause();
+				_charge = 0;
+				ShotChanged?.Invoke();
+			}
 			HealthChanged?.Invoke(Health);
 		}
 
@@ -104,6 +110,8 @@ namespace Nez.Samples
 		{
 			// deregister virtual input
 			_fireInput.Deregister();
+			_xAxisInput.Deregister();
+			_yAxisInput.Deregister();
 		}
 
 		void SetupInput()
@@ -118,12 +126,14 @@ namespace Nez.Samples
 			_xAxisInput.Nodes.Add(new VirtualAxis.GamePadDpadLeftRight());
 			_xAxisInput.Nodes.Add(new VirtualAxis.GamePadLeftStickX());
 			_xAxisInput.Nodes.Add(new VirtualAxis.KeyboardKeys(VirtualInput.OverlapBehavior.TakeNewer, Keys.Left,Keys.Right));
+			_xAxisInput.Nodes.Add(new VirtualAxis.KeyboardKeys(VirtualInput.OverlapBehavior.TakeNewer, Keys.A, Keys.D));
 
 			// vertical input from dpad, left stick or keyboard up/down
 			_yAxisInput = new VirtualIntegerAxis();
 			_yAxisInput.Nodes.Add(new VirtualAxis.GamePadDpadUpDown());
 			_yAxisInput.Nodes.Add(new VirtualAxis.GamePadLeftStickY());
 			_yAxisInput.Nodes.Add(new VirtualAxis.KeyboardKeys(VirtualInput.OverlapBehavior.TakeNewer, Keys.Up,Keys.Down));
+			_yAxisInput.Nodes.Add(new VirtualAxis.KeyboardKeys(VirtualInput.OverlapBehavior.TakeNewer, Keys.W, Keys.S));
 		}
 
 		void IUpdatable.Update()
@@ -164,6 +174,7 @@ namespace Nez.Samples
 
 			if (moveDir != Vector2.Zero)
 			{
+				_facing = moveDir.Y == 0 ? new Vector2(moveDir.X, 0) : new Vector2(0, moveDir.Y);
 				if (!_animator.IsAnimationActive(animation))
 					_animator.Play(animation);
 				else
@@ -180,32 +191,66 @@ namespace Nez.Samples
 				_animator.Pause();
 			}
 
-			// handle firing a projectile
-			if (_fireInput.IsPressed)
+			var gamepad = Input.GamePads[0];
+			if (gamepad.IsButtonPressed(Buttons.RightShoulder))
+				SelectShot((NinjaShot)(((int)_shot + 1) % 5));
+			for (var i = 0; i < 5; i++)
 			{
-				// fire a projectile in the direction we are facing
-				var dir = Vector2.Zero;
-				switch (_animator.CurrentAnimationName)
-				{
-					case "WalkUp":
-						dir.Y = -1;
-						break;
-					case "WalkDown":
-						dir.Y = 1;
-						break;
-					case "WalkRight":
-						dir.X = 1;
-						break;
-					case "WalkLeft":
-						dir.X = -1;
-						break;
-					default:
-						dir = new Vector2(1, 0);
-						break;
-				}
+				if (Input.IsKeyPressed(Keys.D1 + i))
+					SelectShot((NinjaShot)i);
+			}
 
-				var ninjaScene = Entity.Scene as NinjaAdventureScene;
-				ninjaScene.CreateProjectiles(Entity.Transform.Position, _projectileVelocity * dir);
+			var aim = new Vector2(
+				(Input.IsKeyDown(Keys.L) ? 1 : 0) - (Input.IsKeyDown(Keys.J) ? 1 : 0),
+				(Input.IsKeyDown(Keys.K) ? 1 : 0) - (Input.IsKeyDown(Keys.I) ? 1 : 0));
+			if (aim == Vector2.Zero)
+			{
+				var stick = gamepad.GetRightStick(0.3f);
+				aim = new Vector2(stick.X, -stick.Y);
+			}
+			if (aim == Vector2.Zero && _fireInput.IsDown)
+				aim = _facing;
+
+			UpdateShooting(aim, Time.DeltaTime);
+		}
+
+		internal void SelectShot(NinjaShot shot)
+		{
+			if (_shot == shot)
+				return;
+			_shot = shot;
+			_charge = 0;
+			ShotChanged?.Invoke();
+		}
+
+		internal void UpdateShooting(Vector2 aim, float deltaTime)
+		{
+			_shotCooldown -= deltaTime;
+			var scene = (NinjaAdventureScene)Entity.Scene;
+			if (aim != Vector2.Zero)
+			{
+				_lastAim = Math.Abs(aim.X) >= Math.Abs(aim.Y)
+					? new Vector2(Math.Sign(aim.X), 0) : new Vector2(0, Math.Sign(aim.Y));
+				if (_shot == NinjaShot.Burst)
+				{
+					var wasCharging = _charge > 0;
+					var wasReady = _charge >= BurstChargeTime;
+					_charge = Math.Min(_charge + deltaTime, BurstChargeTime);
+					if (!wasCharging || (!wasReady && _charge >= BurstChargeTime))
+						ShotChanged?.Invoke();
+				}
+				else if (_shotCooldown <= 0)
+				{
+					scene.FireShot(Entity.Position, _lastAim, _shot);
+					_shotCooldown = _shot switch { NinjaShot.Fan => 0.34f, NinjaShot.Needle => 0.27f, _ => 0.2f };
+				}
+			}
+			else if (_charge > 0)
+			{
+				if (_charge >= BurstChargeTime)
+					scene.FireShot(Entity.Position, _lastAim, NinjaShot.Burst);
+				_charge = 0;
+				ShotChanged?.Invoke();
 			}
 		}
 

@@ -5,7 +5,7 @@ using Nez.Sprites;
 
 namespace Nez.Samples
 {
-	sealed class BloodMonster : Component, IUpdatable, ITriggerListener
+	sealed class BloodMonster : Component, IUpdatable, INinjaShotTarget
 	{
 		const string Idle = "Idle";
 		const string Walk = "Walk";
@@ -54,7 +54,8 @@ namespace Nez.Samples
 			_animator = Entity.AddComponent(new SpriteAnimator { Material = _material, FlipX = true });
 			_animator.AddAnimationsFromAtlas(_atlas).Play(Idle);
 			_collider = Entity.AddComponent(new CircleCollider(8));
-			Flags.SetFlagExclusive(ref _collider.CollidesWithLayers, 0);
+			_collider.PhysicsLayer = NinjaAdventureScene.TargetMask;
+			_collider.CollidesWithLayers = NinjaAdventureScene.TerrainMask | NinjaAdventureScene.TargetMask;
 			_mover = Entity.AddComponent(new Mover());
 		}
 
@@ -164,18 +165,17 @@ namespace Nez.Samples
 				_animator.Play(animation);
 		}
 
-		void ITriggerListener.OnTriggerEnter(Collider other, Collider self)
+		void INinjaShotTarget.TakeProjectileHit(int damage)
 		{
-			if (_hitsRemaining == 0 || other.Entity.GetComponent<FireballProjectileController>() == null)
+			if (_hitsRemaining == 0)
 				return;
 
-			_hitsRemaining--;
+			_hitsRemaining = Math.Max(0, _hitsRemaining - damage);
 			if (_hitsRemaining == 0)
 				_collider.Enabled = false;
 
 			_animator.Play(_hitsRemaining == 0 ? Death : Hurt, SpriteAnimator.LoopMode.ClampForever);
 		}
 
-		void ITriggerListener.OnTriggerExit(Collider other, Collider self) { }
 	}
 }

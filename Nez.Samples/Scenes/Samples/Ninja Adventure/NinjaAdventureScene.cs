@@ -1,4 +1,4 @@
-﻿using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework;
 using Nez.Sprites;
 using Nez.Textures;
@@ -8,10 +8,14 @@ using Nez.UI;
 namespace Nez.Samples
 {
 	[SampleScene("Ninja Adventure", 10,
-		"Tiled map with multiple layers, virtual input and stencil shadows\nArrows, d-pad or left stick to move, z key or controller a button to fire a projectile\nFind and kill the giant moon\nApproach the Blood Monster to the right. Hit it three times with fireballs to defeat it.")]
+		"WASD / arrows / left stick: move. IJKL / right stick: aim and fire. Z / A: fire while facing.\n1-5 / RB: select shot. Burst charges while held and fires on release.\nTry the practice targets above, or fight the Blood Monster to the right.")]
 	public class NinjaAdventureScene : SampleScene
 	{
+		internal const int TerrainMask = 1 << 0;
+		internal const int TargetMask = 1 << 2;
+		const int PlayerMask = 1 << 1;
 		Ninja _player;
+		SpriteAnimation _shotAnimation;
 
 		public NinjaAdventureScene() : base(true, true)
 		{
@@ -57,23 +61,22 @@ namespace Nez.Samples
 			_player = playerEntity.AddComponent(new Ninja());
 			var collider = playerEntity.AddComponent(new CircleCollider(8));
 
-			// we only want to collide with the tilemap, which is on the default layer 0
-			Flags.SetFlagExclusive(ref collider.CollidesWithLayers, 0);
-
-			// move ourself to layer 1 so that we dont get hit by the projectiles that we fire
-			Flags.SetFlagExclusive(ref collider.PhysicsLayer, 1);
+			collider.CollidesWithLayers = TerrainMask | TargetMask;
+			collider.PhysicsLayer = PlayerMask;
 
 			// add a component to have the Camera follow the player
 			Camera.Entity.AddComponent(new FollowCamera(playerEntity));
 
 			CreateEntity("blood-monster", new Vector2(216, 112)).AddComponent(new BloodMonster(_player));
+			AddPracticeTarget(new Vector2(180, 72));
+			AddPracticeTarget(new Vector2(202, 72));
 
 			// stick something to shoot in the level
 			var moonTexture = Content.LoadTexture(Nez.Content.Shared.Moon);
 			var moonEntity = CreateEntity("moon", new Vector2(412, 460));
 			moonEntity.AddComponent(new SpriteRenderer(moonTexture));
 			moonEntity.AddComponent(new ProjectileHitDetector());
-			moonEntity.AddComponent<CircleCollider>();
+			moonEntity.AddComponent(new CircleCollider { PhysicsLayer = TargetMask });
 		}
 
 		public override void OnStart()
@@ -81,52 +84,80 @@ namespace Nez.Samples
 			base.OnStart();
 			var hud = Canvas.Stage.AddElement(new Table()).SetFillParent(true).Bottom().Left().Pad(10);
 			hud.SetTouchable(Touchable.Disabled);
-			var health = new Label($"HP {_player.Health}/{Ninja.MaxHealth}", new LabelStyle
+			var hudStyle = new LabelStyle
 			{
 				Background = new PrimitiveDrawable(Color.Black, 8, 4)
-			});
+			};
+			var health = new Label($"HP {_player.Health}/{Ninja.MaxHealth}", hudStyle);
 			hud.Add(health);
 			_player.HealthChanged += value => health.SetText($"HP {value}/{Ninja.MaxHealth}");
+			var shot = new Label($"Shot: {_player.ShotStatus}", hudStyle);
+			hud.Add(shot).SetPadLeft(6);
+			_player.ShotChanged += () => shot.SetText($"Shot: {_player.ShotStatus}");
 		}
 
 
-		/// <summary>
-		/// creates a projectile and sets it in motion
-		/// </summary>
-		public Entity CreateProjectiles(Vector2 position, Vector2 velocity)
+		void AddPracticeTarget(Vector2 position)
 		{
-			// create an Entity to house the projectile and its logic
-			var entity = CreateEntity("projectile");
-			entity.Position = position;
-			entity.AddComponent(new ProjectileMover());
-			entity.AddComponent(new FireballProjectileController(velocity));
+			var target = CreateEntity("practice-target", position);
+			target.AddComponent(new NinjaPracticeTarget());
+			target.AddComponent(new CircleCollider(8) { PhysicsLayer = TargetMask, IsTrigger = true });
+		}
 
-			// add a collider so we can detect intersections
-			var collider = entity.AddComponent<CircleCollider>();
-			Flags.SetFlagExclusive(ref collider.CollidesWithLayers, 0);
-			Flags.SetFlagExclusive(ref collider.PhysicsLayer, 1);
+		public Entity CreateProjectiles(Vector2 position, Vector2 velocity)
+			=> CreateShot(position, velocity, NinjaShot.Ember, 192f, Color.White);
 
+		internal void FireShot(Vector2 position, Vector2 direction, NinjaShot shot)
+		{
+			if (shot == NinjaShot.Fan)
+			{
+				var angle = System.MathF.Atan2(direction.Y, direction.X);
+				for (var i = -1; i <= 1; i++)
+					CreateShot(position, Mathf.AngleToVector(angle + i * 0.25f, 182f), shot, 124f, Color.Gold);
+				return;
+			}
 
-			// load up a Texture that contains a fireball animation and setup the animation frames
-			var texture = Content.LoadTexture(Nez.Content.NinjaAdventure.Plume);
-			var sprites = Sprite.SpritesFromAtlas(texture, 16, 16);
+			var (speed, range, tint) = shot switch
+			{
+				NinjaShot.Needle => (245f, 224f, Color.LightSkyBlue),
+				NinjaShot.Seeker => (142f, 176f, Color.MediumPurple),
+				NinjaShot.Burst => (156f, 144f, Color.OrangeRed),
+				_ => (192f, 192f, Color.White)
+			};
+			CreateShot(position, direction * speed, shot, range, tint);
+		}
 
-			// add the Sprite to the Entity and play the animation after creating it
-			var animator = entity.AddComponent(new SpriteAnimator());
+		Entity CreateShot(Vector2 position, Vector2 velocity, NinjaShot shot, float range, Color tint)
+		{
+			if (_shotAnimation == null)
+			{
+				var texture = Content.LoadTexture(Nez.Content.NinjaAdventure.Plume);
+				_shotAnimation = new SpriteAnimation(Sprite.SpritesFromAtlas(texture, 16, 16).ToArray(), 10);
+			}
 
-			// render after (under) our player who is on renderLayer 0, the default
-			animator.RenderLayer = 1;
-
-			animator.AddAnimation("default", sprites.ToArray());
-			animator.Play("default");
-
-
-			// clone the projectile and fire it off in the opposite direction
-			var newEntity = entity.Clone(entity.Position);
-			newEntity.GetComponent<FireballProjectileController>().Velocity *= -1;
-			AddEntity(newEntity);
-
+			var entity = CreateEntity("projectile", position);
+			entity.AddComponent(new FireballProjectileController(velocity, shot, range));
+			var animator = entity.AddComponent(new SpriteAnimator { RenderLayer = 1, Color = tint });
+			animator.AddAnimation("flight", _shotAnimation).Play("flight");
 			return entity;
+		}
+	}
+
+	sealed class NinjaPracticeTarget : RenderableComponent, IUpdatable, INinjaShotTarget
+	{
+		float _hitFlash;
+		public override float Width => 18;
+		public override float Height => 18;
+
+		void INinjaShotTarget.TakeProjectileHit(int damage) => _hitFlash = 0.18f;
+		public void Update() => _hitFlash -= Time.DeltaTime;
+
+		public override void Render(Batcher batcher, Camera camera)
+		{
+			var position = Entity.Position;
+			batcher.DrawCircle(position, 8, Color.DarkSlateGray, 2);
+			batcher.DrawCircle(position, 5, _hitFlash > 0 ? Color.White : Color.Teal, 2);
+			batcher.DrawPixel(position, Color.DarkSlateGray, 2);
 		}
 	}
 }
