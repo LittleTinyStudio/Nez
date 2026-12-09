@@ -43,7 +43,9 @@ dotnet publish Nez.Samples/Nez.Samples.csproj -c Release -p:NezPackContent=true 
 dotnet .build/publish-pak/Nez.Samples.dll --smoke-test
 ```
 
-The publish step packs the files scheduled for publishing under `Content/` into `Content.pak` beside the application. It compresses assets individually with LZ4 and stores the original bytes when compression would increase the size. The executable, dependencies, and files outside `Content/` are published as usual. Use the same `MonoGamePlatform` option as for regular builds.
+The publish step packs the files scheduled for publishing under `Content/` into `Content.pak` beside the application. PAK v2 compresses assets in independent 128 KiB LZ4 blocks and stores data verbatim when compression saves insufficient space. The loader can seek within an asset and decode only the blocks it reads. Uncompressed assets stream directly from the PAK.
+
+The executable, dependencies, and files outside `Content/` are published as usual. Use the same `MonoGamePlatform` option as for regular builds.
 
 Nez loads assets on demand from the PAK, with loose files as a fallback. Use `Scene.Content` or `Core.Content` for Nez loaders, and `ContentFiles.OpenStream` or `ContentFiles.GetFiles` for custom asset loading. If a library needs a physical path for an asset, declare that asset's publish-relative path in your game project:
 

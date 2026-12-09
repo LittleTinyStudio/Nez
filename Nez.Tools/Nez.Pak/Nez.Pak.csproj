@@ -9,5 +9,6 @@
   <ItemGroup>
     <PackageReference Include="K4os.Compression.LZ4" Version="$(NezLz4Version)" />
     <Compile Include="../../Nez.Portable/Assets/ContentPak.cs" Link="ContentPak.cs" />
+    <Compile Include="../../Nez.Portable/Assets/PakEntryStream.cs" Link="PakEntryStream.cs" />
   </ItemGroup>
 </Project>
