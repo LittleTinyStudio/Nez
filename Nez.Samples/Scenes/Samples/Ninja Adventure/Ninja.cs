@@ -3,12 +3,17 @@ using Microsoft.Xna.Framework.Graphics;
 using Nez.Textures;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
+using System;
 
 
 namespace Nez.Samples
 {
 	public class Ninja : Component, ITriggerListener, IUpdatable
 	{
+		internal const int MaxHealth = 3;
+		internal int Health { get; private set; } = MaxHealth;
+		internal event Action<int> HealthChanged;
+
 		enum Animations
 		{
 			WalkUp,
@@ -27,10 +32,13 @@ namespace Nez.Samples
 		VirtualButton _fireInput;
 		VirtualIntegerAxis _xAxisInput;
 		VirtualIntegerAxis _yAxisInput;
+		Vector2 _spawnPosition;
+		float _hurtTime;
 
 
 		public override void OnAddedToEntity()
 		{
+			_spawnPosition = Entity.Position;
 			// load up our character texture atlas. we have different characters in 1 - 6.png for variety
 			var characterPng = Random.Range(1, 7);
 			var texture = Entity.Scene.Content.LoadTexture("Content/NinjaAdventure/characters/" + characterPng + ".png");
@@ -79,6 +87,19 @@ namespace Nez.Samples
 			SetupInput();
 		}
 
+		internal void TakeDamage()
+		{
+			if (Health == 0)
+				return;
+
+			Health--;
+			_animator.Color = Color.IndianRed;
+			_hurtTime = Health == 0 ? 0.75f : 0.2f;
+			if (Health == 0)
+				_animator.Pause();
+			HealthChanged?.Invoke(Health);
+		}
+
 		public override void OnRemovedFromEntity()
 		{
 			// deregister virtual input
@@ -107,6 +128,25 @@ namespace Nez.Samples
 
 		void IUpdatable.Update()
 		{
+			if (_hurtTime > 0)
+			{
+				_hurtTime -= Time.DeltaTime;
+				if (_hurtTime <= 0)
+				{
+					_animator.Color = Color.White;
+					if (Health == 0)
+					{
+						_subpixelV2.Reset();
+						Entity.Position = _spawnPosition;
+						Health = MaxHealth;
+						HealthChanged?.Invoke(Health);
+					}
+				}
+			}
+
+			if (Health == 0)
+				return;
+
 			// handle movement and animations
 			var moveDir = new Vector2(_xAxisInput.Value, _yAxisInput.Value);
 			var animation = "WalkDown";

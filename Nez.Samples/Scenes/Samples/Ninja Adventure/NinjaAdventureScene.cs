@@ -2,14 +2,17 @@
 using Microsoft.Xna.Framework;
 using Nez.Sprites;
 using Nez.Textures;
+using Nez.UI;
 
 
 namespace Nez.Samples
 {
 	[SampleScene("Ninja Adventure", 10,
-		"Tiled map with multiple layers, virtual input and stencil shadows\nArrows, d-pad or left stick to move, z key or controller a button to fire a projectile\nFind and kill the giant moon")]
+		"Tiled map with multiple layers, virtual input and stencil shadows\nArrows, d-pad or left stick to move, z key or controller a button to fire a projectile\nFind and kill the giant moon\nApproach the Blood Monster to the right. Hit it three times with fireballs to defeat it.")]
 	public class NinjaAdventureScene : SampleScene
 	{
+		Ninja _player;
+
 		public NinjaAdventureScene() : base(true, true)
 		{
 		}
@@ -51,8 +54,8 @@ namespace Nez.Samples
 
 
 			var playerEntity = CreateEntity("player", new Vector2(256 / 2, 224 / 2));
-			playerEntity.AddComponent(new Ninja());
-			var collider = playerEntity.AddComponent<CircleCollider>();
+			_player = playerEntity.AddComponent(new Ninja());
+			var collider = playerEntity.AddComponent(new CircleCollider(8));
 
 			// we only want to collide with the tilemap, which is on the default layer 0
 			Flags.SetFlagExclusive(ref collider.CollidesWithLayers, 0);
@@ -63,12 +66,27 @@ namespace Nez.Samples
 			// add a component to have the Camera follow the player
 			Camera.Entity.AddComponent(new FollowCamera(playerEntity));
 
+			CreateEntity("blood-monster", new Vector2(216, 112)).AddComponent(new BloodMonster(_player));
+
 			// stick something to shoot in the level
 			var moonTexture = Content.LoadTexture(Nez.Content.Shared.Moon);
 			var moonEntity = CreateEntity("moon", new Vector2(412, 460));
 			moonEntity.AddComponent(new SpriteRenderer(moonTexture));
 			moonEntity.AddComponent(new ProjectileHitDetector());
 			moonEntity.AddComponent<CircleCollider>();
+		}
+
+		public override void OnStart()
+		{
+			base.OnStart();
+			var hud = Canvas.Stage.AddElement(new Table()).SetFillParent(true).Bottom().Left().Pad(10);
+			hud.SetTouchable(Touchable.Disabled);
+			var health = new Label($"HP {_player.Health}/{Ninja.MaxHealth}", new LabelStyle
+			{
+				Background = new PrimitiveDrawable(Color.Black, 8, 4)
+			});
+			hud.Add(health);
+			_player.HealthChanged += value => health.SetText($"HP {value}/{Ninja.MaxHealth}");
 		}
 
 

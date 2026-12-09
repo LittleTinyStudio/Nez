@@ -52,6 +52,7 @@ namespace Nez
 				public const string Tileset = @"Content/NinjaAdventure/map/tileset.png";
 			}
 
+			public const string BloodMonster = @"Content/NinjaAdventure/characters/BloodMonster.aseprite";
 			public const string Plume = @"Content/NinjaAdventure/plume.png";
 		}
 
