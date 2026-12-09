@@ -8,7 +8,7 @@ using Nez.UI;
 namespace Nez.Samples
 {
 	[SampleScene("Ninja Adventure", 10,
-		"WASD / arrows / left stick: move. IJKL / right stick: aim and fire. Z / A: fire while facing.\n1-5 / RB: select shot. Burst charges while held and fires on release.\nTry the practice targets above, or fight the Blood Monster to the right.")]
+		"WASD / arrows / left stick: move. IJKL / right stick: aim and fire. Z / A: fire while facing.\nTab / Y: switch between Ninja and Soldier. 1-5 / RB: select Ninja shot. Hold and release to use Burst.\nTry the practice targets above, or fight the Blood Monster to the right.")]
 	public class NinjaAdventureScene : SampleScene
 	{
 		internal const int TerrainMask = 1 << 0;
@@ -16,6 +16,7 @@ namespace Nez.Samples
 		const int PlayerMask = 1 << 1;
 		Ninja _player;
 		SpriteAnimation _shotAnimation;
+		Texture2D _arrowTexture;
 
 		public NinjaAdventureScene() : base(true, true)
 		{
@@ -91,9 +92,9 @@ namespace Nez.Samples
 			var health = new Label($"HP {_player.Health}/{Ninja.MaxHealth}", hudStyle);
 			hud.Add(health);
 			_player.HealthChanged += value => health.SetText($"HP {value}/{Ninja.MaxHealth}");
-			var shot = new Label($"Shot: {_player.ShotStatus}", hudStyle);
+			var shot = new Label(_player.WeaponStatus, hudStyle);
 			hud.Add(shot).SetPadLeft(6);
-			_player.ShotChanged += () => shot.SetText($"Shot: {_player.ShotStatus}");
+			_player.ShotChanged += () => shot.SetText(_player.WeaponStatus);
 		}
 
 
@@ -106,6 +107,19 @@ namespace Nez.Samples
 
 		public Entity CreateProjectiles(Vector2 position, Vector2 velocity)
 			=> CreateShot(position, velocity, NinjaShot.Ember, 192f, Color.White);
+
+		internal void FireArrow(Vector2 nock, Vector2 direction)
+		{
+			const float arrowScale = 0.5f;
+			const float arrowLength = 19 * arrowScale; // The opaque arrow occupies columns 7–25.
+			_arrowTexture ??= Content.LoadTexture(Nez.Content.NinjaAdventure.Arrow, premultiplyAlpha: true);
+			var entity = CreateEntity("arrow", nock + direction * arrowLength);
+			entity.Rotation = System.MathF.Atan2(direction.Y, direction.X);
+			entity.Scale = new Vector2(arrowScale);
+			entity.AddComponent(new FireballProjectileController(direction * 280f, NinjaShot.Ember, 224f, arrowLength));
+			// Track the tip of the projectile so its visible impact agrees with the collision sweep.
+			entity.AddComponent(new SpriteRenderer(_arrowTexture) { Origin = new Vector2(26, 16.5f) });
+		}
 
 		internal void FireShot(Vector2 position, Vector2 direction, NinjaShot shot)
 		{

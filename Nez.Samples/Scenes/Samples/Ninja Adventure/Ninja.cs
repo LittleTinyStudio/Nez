@@ -19,8 +19,11 @@ namespace Nez.Samples
 		internal string ShotStatus => _shot != NinjaShot.Burst ? _shot.ToString()
 			: _charge >= BurstChargeTime ? "Burst ready - release"
 			: _charge > 0 ? "Burst charging" : "Burst - hold to charge";
+		internal string WeaponStatus => _useSoldier ? "Soldier | Bow" : $"Ninja | Shot: {ShotStatus}";
 
 		SpriteAnimator _animator;
+		Soldier _soldier;
+		bool _useSoldier;
 
 		SubpixelVector2 _subpixelV2 = new SubpixelVector2();
 		Mover _mover;
@@ -86,6 +89,7 @@ namespace Nez.Samples
 				sprites[13]
 			});
 
+			_soldier = new Soldier((NinjaAdventureScene)Entity.Scene, _animator, shadow);
 			SetupInput();
 		}
 
@@ -95,11 +99,15 @@ namespace Nez.Samples
 				return;
 
 			Health--;
-			_animator.Color = Color.IndianRed;
 			_hurtTime = Health == 0 ? 0.75f : 0.2f;
+			if (_useSoldier)
+				_soldier.PlayDamage(Health == 0);
+			else
+				_animator.Color = Color.IndianRed;
 			if (Health == 0)
 			{
-				_animator.Pause();
+				if (!_useSoldier)
+					_animator.Pause();
 				_charge = 0;
 				ShotChanged?.Invoke();
 			}
@@ -108,6 +116,7 @@ namespace Nez.Samples
 
 		public override void OnRemovedFromEntity()
 		{
+			_soldier.Dispose();
 			// deregister virtual input
 			_fireInput.Deregister();
 			_xAxisInput.Deregister();
@@ -142,63 +151,29 @@ namespace Nez.Samples
 			{
 				_hurtTime -= Time.DeltaTime;
 				if (_hurtTime <= 0)
-				{
 					_animator.Color = Color.White;
-					if (Health == 0)
-					{
-						_subpixelV2.Reset();
-						Entity.Position = _spawnPosition;
-						Health = MaxHealth;
-						HealthChanged?.Invoke(Health);
-					}
-				}
 			}
 
 			if (Health == 0)
-				return;
-
-			// handle movement and animations
-			var moveDir = new Vector2(_xAxisInput.Value, _yAxisInput.Value);
-			var animation = "WalkDown";
-
-			if (moveDir.X < 0)
-				animation = "WalkLeft";
-			else if (moveDir.X > 0)
-				animation = "WalkRight";
-
-			if (moveDir.Y < 0)
-				animation = "WalkUp";
-			else if (moveDir.Y > 0)
-				animation = "WalkDown";
-
-
-			if (moveDir != Vector2.Zero)
 			{
-				_facing = moveDir.Y == 0 ? new Vector2(moveDir.X, 0) : new Vector2(0, moveDir.Y);
-				if (!_animator.IsAnimationActive(animation))
-					_animator.Play(animation);
-				else
-					_animator.UnPause();
-
-				var movement = moveDir * _moveSpeed * Time.DeltaTime;
-
-				_mover.CalculateMovement(ref movement, out var res);
-				_subpixelV2.Update(ref movement);
-				_mover.ApplyMovement(movement);
-			}
-			else
-			{
-				_animator.Pause();
+				if (_hurtTime > 0 || (_useSoldier && _soldier.IsPlayingAction))
+					return;
+				_subpixelV2.Reset();
+				Entity.Position = _spawnPosition;
+				Health = MaxHealth;
+				HealthChanged?.Invoke(Health);
 			}
 
 			var gamepad = Input.GamePads[0];
-			if (gamepad.IsButtonPressed(Buttons.RightShoulder))
-				SelectShot((NinjaShot)(((int)_shot + 1) % 5));
-			for (var i = 0; i < 5; i++)
-			{
-				if (Input.IsKeyPressed(Keys.D1 + i))
-					SelectShot((NinjaShot)i);
-			}
+			if (Input.IsKeyPressed(Keys.Tab) || gamepad.IsButtonPressed(Buttons.Y))
+				SetSoldier(!_useSoldier);
+
+			var moveDir = new Vector2(_xAxisInput.Value, _yAxisInput.Value);
+			var facing = _facing;
+			if (moveDir.Y != 0)
+				facing = new Vector2(0, moveDir.Y);
+			else if (moveDir.X != 0)
+				facing = new Vector2(moveDir.X, 0);
 
 			var aim = new Vector2(
 				(Input.IsKeyDown(Keys.L) ? 1 : 0) - (Input.IsKeyDown(Keys.J) ? 1 : 0),
@@ -209,9 +184,78 @@ namespace Nez.Samples
 				aim = new Vector2(stick.X, -stick.Y);
 			}
 			if (aim == Vector2.Zero && _fireInput.IsDown)
-				aim = _facing;
+				aim = facing;
 
+			if (_useSoldier)
+			{
+				_soldier.Update(moveDir, aim);
+				if (_soldier.IsShooting)
+					return;
+			}
+
+			if (moveDir != Vector2.Zero)
+			{
+				_facing = facing;
+				var movement = moveDir * _moveSpeed * Time.DeltaTime;
+				_mover.CalculateMovement(ref movement, out _);
+				_subpixelV2.Update(ref movement);
+				_mover.ApplyMovement(movement);
+			}
+
+			if (_useSoldier)
+				return;
+
+			PlayNinjaMovement(moveDir);
+			if (gamepad.IsButtonPressed(Buttons.RightShoulder))
+				SelectShot((NinjaShot)(((int)_shot + 1) % 5));
+			for (var i = 0; i < 5; i++)
+			{
+				if (Input.IsKeyPressed(Keys.D1 + i))
+					SelectShot((NinjaShot)i);
+			}
 			UpdateShooting(aim, Time.DeltaTime);
+		}
+
+		internal void SetSoldier(bool enabled)
+		{
+			if (_useSoldier == enabled)
+				return;
+			_useSoldier = enabled;
+			_charge = 0;
+			_shotCooldown = 0;
+			_animator.Color = Color.White;
+			if (enabled)
+				_soldier.Activate(_facing.X);
+			else
+			{
+				_soldier.Deactivate();
+				_animator.Play(NinjaWalkAnimation(_facing));
+				_animator.Pause();
+			}
+			ShotChanged?.Invoke();
+		}
+
+		void PlayNinjaMovement(Vector2 movement)
+		{
+			if (movement == Vector2.Zero)
+			{
+				_animator.Pause();
+				return;
+			}
+			var animation = NinjaWalkAnimation(movement);
+			if (!_animator.IsAnimationActive(animation))
+				_animator.Play(animation);
+			else
+				_animator.UnPause();
+		}
+
+		static string NinjaWalkAnimation(Vector2 direction)
+		{
+			if (direction.Y < 0)
+				return "WalkUp";
+			if (direction.Y > 0)
+				return "WalkDown";
+			return direction.X < 0 ? "WalkLeft" : "WalkRight";
 		}
 
 		internal void SelectShot(NinjaShot shot)

@@ -17,14 +17,16 @@ namespace Nez.Samples
 		readonly NinjaShot _shot;
 		readonly HashSet<Collider> _pierced;
 		float _remainingRange;
+		float _launchAdvance;
 
 		public FireballProjectileController(Vector2 velocity) : this(velocity, NinjaShot.Ember, 192f) { }
 
-		internal FireballProjectileController(Vector2 velocity, NinjaShot shot, float range)
+		internal FireballProjectileController(Vector2 velocity, NinjaShot shot, float range, float launchAdvance = 0)
 		{
 			Velocity = velocity;
 			_shot = shot;
 			_remainingRange = range;
+			_launchAdvance = launchAdvance;
 			if (shot == NinjaShot.Needle)
 				_pierced = new HashSet<Collider>();
 		}
@@ -38,12 +40,14 @@ namespace Nez.Samples
 				return;
 			}
 
-			var distance = Math.Min(speed * Time.DeltaTime, _remainingRange);
+			var distance = Math.Min(speed * Time.DeltaTime + _launchAdvance, _remainingRange);
 			if (distance <= 0)
 				return;
 
-			var start = Entity.Position;
 			var direction = Velocity / speed;
+			// Include the distance between the bow and the tip in the first collision sweep.
+			var start = Entity.Position - direction * _launchAdvance;
+			_launchAdvance = 0;
 			if (_shot == NinjaShot.Seeker)
 			{
 				direction = Steer(start, direction);
