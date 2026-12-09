@@ -68,7 +68,11 @@ namespace Nez.Samples
 		void IUpdatable.Update()
 		{
 			if (_hitsRemaining == 0)
+			{
+				if (_animator.AnimationState == SpriteAnimator.State.Completed)
+					Entity.Destroy();
 				return;
+			}
 
 			if (_animator.IsRunning && _animator.CurrentLoopMode == SpriteAnimator.LoopMode.ClampForever)
 			{
