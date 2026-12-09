@@ -8,7 +8,7 @@ namespace Nez.Samples
 	/// simple component that detects if it has been hit by a projectile. When hit, it flashes red and destroys itself after being hit
 	/// a certain number of times.
 	/// </summary>
-	public class ProjectileHitDetector : Component, ITriggerListener, INinjaShotTarget
+	public class ProjectileHitDetector : Component, ITriggerListener, INinjaDamageTarget
 	{
 		public int HitsUntilDead = 10;
 
@@ -22,11 +22,11 @@ namespace Nez.Samples
 		}
 
 
-		void ITriggerListener.OnTriggerEnter(Collider other, Collider self) => TakeProjectileHit(1);
+		void ITriggerListener.OnTriggerEnter(Collider other, Collider self) => TakeHit(1);
 
-		void INinjaShotTarget.TakeProjectileHit(int damage) => TakeProjectileHit(damage);
+		void INinjaDamageTarget.TakeHit(int damage) => TakeHit(damage);
 
-		void TakeProjectileHit(int damage)
+		void TakeHit(int damage)
 		{
 			if (_hitCounter >= HitsUntilDead)
 				return;

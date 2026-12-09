@@ -19,7 +19,7 @@ namespace Nez.Samples
 		internal string ShotStatus => _shot != NinjaShot.Burst ? _shot.ToString()
 			: _charge >= BurstChargeTime ? "Burst ready - release"
 			: _charge > 0 ? "Burst charging" : "Burst - hold to charge";
-		internal string WeaponStatus => _useSoldier ? "Soldier | Bow" : $"Ninja | Shot: {ShotStatus}";
+		internal string WeaponStatus => _useSoldier ? $"Soldier | {_soldier.WeaponName}" : $"Ninja | Shot: {ShotStatus}";
 
 		SpriteAnimator _animator;
 		Soldier _soldier;
@@ -90,6 +90,7 @@ namespace Nez.Samples
 			});
 
 			_soldier = new Soldier((NinjaAdventureScene)Entity.Scene, _animator, shadow);
+			_soldier.WeaponChanged += () => ShotChanged?.Invoke();
 			SetupInput();
 		}
 
@@ -121,6 +122,12 @@ namespace Nez.Samples
 			_fireInput.Deregister();
 			_xAxisInput.Deregister();
 			_yAxisInput.Deregister();
+		}
+
+		public override void DebugRender(Batcher batcher)
+		{
+			if (_useSoldier && _soldier.TryGetSwordZone(out var zone))
+				batcher.DrawHollowRect(zone, Color.Gold);
 		}
 
 		void SetupInput()
@@ -188,8 +195,10 @@ namespace Nez.Samples
 
 			if (_useSoldier)
 			{
+				if (Input.IsKeyPressed(Keys.Q) || gamepad.IsButtonPressed(Buttons.RightShoulder))
+					_soldier.ToggleWeapon();
 				_soldier.Update(moveDir, aim);
-				if (_soldier.IsShooting)
+				if (_soldier.IsAttacking)
 					return;
 			}
 

@@ -6,9 +6,9 @@ namespace Nez.Samples
 {
 	internal enum NinjaShot { Ember, Fan, Needle, Seeker, Burst }
 
-	internal interface INinjaShotTarget
+	internal interface INinjaDamageTarget
 	{
-		void TakeProjectileHit(int damage);
+		void TakeHit(int damage);
 	}
 
 	public class FireballProjectileController : Component, IUpdatable
@@ -67,21 +67,21 @@ namespace Nez.Samples
 			if (_shot == NinjaShot.Burst)
 				Detonate(Entity.Position);
 			else
-				closest?.TakeProjectileHit(1);
+				closest?.TakeHit(1);
 
 			Entity.Destroy();
 		}
 
-		INinjaShotTarget SweepTargets(Vector2 start, Vector2 end, out float fraction)
+		INinjaDamageTarget SweepTargets(Vector2 start, Vector2 end, out float fraction)
 		{
 			fraction = 1f;
-			INinjaShotTarget closest = null;
+			INinjaDamageTarget closest = null;
 			var min = Vector2.Min(start, end) - Vector2.One;
 			var size = Vector2.Max(start, end) - min + Vector2.One;
 			var bounds = new RectangleF(min.X, min.Y, size.X, size.Y);
 			foreach (var collider in Physics.BoxcastBroadphase(bounds, NinjaAdventureScene.TargetMask))
 			{
-				if (!collider.Enabled || !collider.Entity.TryGetComponent<INinjaShotTarget>(out var target))
+				if (!collider.Enabled || !collider.Entity.TryGetComponent<INinjaDamageTarget>(out var target))
 					continue;
 
 				var hitFraction = 0f;
@@ -95,7 +95,7 @@ namespace Nez.Samples
 				if (_pierced != null)
 				{
 					if (_pierced.Add(collider))
-						target.TakeProjectileHit(1);
+						target.TakeHit(1);
 				}
 				else if (hitFraction <= fraction)
 				{
@@ -146,8 +146,8 @@ namespace Nez.Samples
 				var reach = radius + targetBounds.Width * 0.5f;
 				if (collider.Enabled && Vector2.DistanceSquared(position, center) <= reach * reach &&
 				    (center == position || Physics.Linecast(position, center, NinjaAdventureScene.TerrainMask).Collider == null) &&
-				    collider.Entity.TryGetComponent<INinjaShotTarget>(out var target))
-					target.TakeProjectileHit(2);
+				    collider.Entity.TryGetComponent<INinjaDamageTarget>(out var target))
+					target.TakeHit(2);
 			}
 
 			Entity.Scene.CreateEntity("ember-burst", position).AddComponent(new BurstFlash(radius));

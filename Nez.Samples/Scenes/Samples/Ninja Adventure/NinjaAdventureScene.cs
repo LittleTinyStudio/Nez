@@ -8,7 +8,7 @@ using Nez.UI;
 namespace Nez.Samples
 {
 	[SampleScene("Ninja Adventure", 10,
-		"WASD / arrows / left stick: move. IJKL / right stick: aim and fire. Z / A: fire while facing.\nTab / Y: switch between Ninja and Soldier. 1-5 / RB: select Ninja shot. Hold and release to use Burst.\nTry the practice targets above, or fight the Blood Monster to the right.")]
+		"WASD / arrows / left stick: move. IJKL / right stick: aim and attack. Z / A: attack while facing.\nTab / Y: switch character. Q / RB: switch Soldier weapon. 1-5 / RB: select Ninja shot.\nHold and release to use Burst. Practice on the targets above or the Blood Monster to the right.")]
 	public class NinjaAdventureScene : SampleScene
 	{
 		internal const int TerrainMask = 1 << 0;
@@ -157,13 +157,13 @@ namespace Nez.Samples
 		}
 	}
 
-	sealed class NinjaPracticeTarget : RenderableComponent, IUpdatable, INinjaShotTarget
+	sealed class NinjaPracticeTarget : RenderableComponent, IUpdatable, INinjaDamageTarget
 	{
 		float _hitFlash;
 		public override float Width => 18;
 		public override float Height => 18;
 
-		void INinjaShotTarget.TakeProjectileHit(int damage) => _hitFlash = 0.18f;
+		void INinjaDamageTarget.TakeHit(int damage) => _hitFlash = 0.18f;
 		public void Update() => _hitFlash -= Time.DeltaTime;
 
 		public override void Render(Batcher batcher, Camera camera)

@@ -5,7 +5,7 @@ using Nez.Sprites;
 
 namespace Nez.Samples
 {
-	sealed class BloodMonster : Component, IUpdatable, INinjaShotTarget
+	sealed class BloodMonster : Component, IUpdatable, INinjaDamageTarget
 	{
 		const string Idle = "Idle";
 		const string Walk = "Walk";
@@ -169,7 +169,7 @@ namespace Nez.Samples
 				_animator.Play(animation);
 		}
 
-		void INinjaShotTarget.TakeProjectileHit(int damage)
+		void INinjaDamageTarget.TakeHit(int damage)
 		{
 			if (_hitsRemaining == 0)
 				return;
