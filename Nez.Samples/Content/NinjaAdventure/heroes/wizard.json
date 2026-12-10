@@ -14,30 +14,45 @@
           "locksMovement": true,
           "damage": 1,
           "damageZones": [
-            { "firstFrame": 5, "lastFrame": 5, "x": 2, "y": -37, "width": 48, "height": 75 },
-            { "firstFrame": 6, "lastFrame": 6, "x": 6, "y": -23, "width": 42, "height": 48 },
-            { "firstFrame": 7, "lastFrame": 7, "x": 11, "y": -17, "width": 28, "height": 34 },
-            { "firstFrame": 8, "lastFrame": 8, "x": 11, "y": -16, "width": 28, "height": 34 },
-            { "firstFrame": 9, "lastFrame": 9, "x": 10, "y": -17, "width": 28, "height": 34 },
-            { "firstFrame": 10, "lastFrame": 10, "x": 12, "y": -16, "width": 28, "height": 34 },
-            { "firstFrame": 11, "lastFrame": 11, "x": 11, "y": -17, "width": 28, "height": 34 },
-            { "firstFrame": 12, "lastFrame": 13, "x": 11, "y": -21, "width": 27, "height": 37 },
-            { "firstFrame": 14, "lastFrame": 14, "x": 9, "y": -23, "width": 30, "height": 41 }
-          ]
+            { "firstFrame": 5, "lastFrame": 5, "x": -3, "y": -36, "width": 61, "height": 73 },
+            { "firstFrame": 6, "lastFrame": 6, "x": 7, "y": -22, "width": 40, "height": 46 },
+            { "firstFrame": 7, "lastFrame": 7, "x": 12, "y": -16, "width": 26, "height": 32 },
+            { "firstFrame": 8, "lastFrame": 8, "x": 12, "y": -15, "width": 26, "height": 32 },
+            { "firstFrame": 9, "lastFrame": 9, "x": 9, "y": -16, "width": 28, "height": 32 },
+            { "firstFrame": 10, "lastFrame": 10, "x": 13, "y": -15, "width": 27, "height": 32 },
+            { "firstFrame": 11, "lastFrame": 11, "x": 12, "y": -16, "width": 26, "height": 32 },
+            { "firstFrame": 12, "lastFrame": 12, "x": 11, "y": -20, "width": 25, "height": 35 },
+            { "firstFrame": 13, "lastFrame": 13, "x": 11, "y": -20, "width": 25, "height": 35 },
+            { "firstFrame": 14, "lastFrame": 14, "x": 9, "y": -22, "width": 28, "height": 39 }
+          ],
+          "hiddenLayer": "fx",
+          "effect": {
+            "texture": "Content/NinjaAdventure/projectiles/wizard-attack01-effect.png",
+            "firstFrame": 5,
+            "x": 22,
+            "y": 0
+          }
         },
         {
           "animation": "Attack02(With magic effects)",
           "locksMovement": true,
           "damage": 1,
           "damageZones": [
-            { "firstFrame": 7, "lastFrame": 7, "x": 11, "y": -6, "width": 24, "height": 15 },
-            { "firstFrame": 8, "lastFrame": 8, "x": 17, "y": -6, "width": 22, "height": 15 },
-            { "firstFrame": 9, "lastFrame": 9, "x": 15, "y": -7, "width": 26, "height": 17 },
-            { "firstFrame": 10, "lastFrame": 10, "x": 20, "y": -7, "width": 23, "height": 17 },
-            { "firstFrame": 11, "lastFrame": 11, "x": 27, "y": -7, "width": 16, "height": 16 },
-            { "firstFrame": 12, "lastFrame": 12, "x": 24, "y": -9, "width": 21, "height": 21 },
-            { "firstFrame": 13, "lastFrame": 13, "x": 22, "y": -10, "width": 24, "height": 24 }
-          ]
+            { "firstFrame": 7, "lastFrame": 7, "x": 12, "y": -5, "width": 22, "height": 13 },
+            { "firstFrame": 8, "lastFrame": 8, "x": 14, "y": -5, "width": 20, "height": 13 },
+            { "firstFrame": 9, "lastFrame": 9, "x": 10, "y": -6, "width": 24, "height": 15 },
+            { "firstFrame": 10, "lastFrame": 10, "x": 13, "y": -6, "width": 21, "height": 15 },
+            { "firstFrame": 11, "lastFrame": 11, "x": 20, "y": -6, "width": 14, "height": 14 },
+            { "firstFrame": 12, "lastFrame": 12, "x": 17, "y": -8, "width": 19, "height": 19 },
+            { "firstFrame": 13, "lastFrame": 13, "x": 15, "y": -9, "width": 22, "height": 22 }
+          ],
+          "hiddenLayer": "fx",
+          "effect": {
+            "texture": "Content/NinjaAdventure/projectiles/wizard-attack02-effect.png",
+            "firstFrame": 7,
+            "x": 22,
+            "y": 0
+          }
         }
       ]
     }

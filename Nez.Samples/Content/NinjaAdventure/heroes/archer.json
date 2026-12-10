@@ -13,13 +13,29 @@
           "animation": "Attack01",
           "locksMovement": true,
           "hiddenLayer": "fx",
-          "arrow": { "frame": 6, "nockX": 49, "nockY": 50, "scale": 1 }
+          "arrow": {
+            "frame": 6,
+            "nockX": 49,
+            "nockY": 50,
+            "scale": 1,
+            "texture": "Content/NinjaAdventure/projectiles/arrow02-32x32.png",
+            "tipX": 27,
+            "length": 19
+          }
         },
         {
           "animation": "Attack02",
           "locksMovement": true,
           "hiddenLayer": "fx",
-          "arrow": { "frame": 9, "nockX": 49, "nockY": 50, "scale": 1 }
+          "arrow": {
+            "frame": 9,
+            "nockX": 49,
+            "nockY": 50,
+            "scale": 1,
+            "texture": "Content/NinjaAdventure/projectiles/arrow03-32x32.png",
+            "tipX": 27,
+            "length": 20
+          }
         }
       ]
     }

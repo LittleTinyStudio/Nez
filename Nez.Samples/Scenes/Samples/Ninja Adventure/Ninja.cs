@@ -117,6 +117,14 @@ namespace Nez.Samples
 			HealthChanged?.Invoke(Health);
 		}
 
+		internal void RestoreHealth(int amount)
+		{
+			if (Health == 0 || Health == MaxHealth)
+				return;
+			Health = Math.Min(MaxHealth, Health + amount);
+			HealthChanged?.Invoke(Health);
+		}
+
 		public override void OnRemovedFromEntity()
 		{
 			_hero.Dispose();

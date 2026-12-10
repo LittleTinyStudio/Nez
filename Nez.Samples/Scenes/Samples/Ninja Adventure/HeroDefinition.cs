@@ -60,8 +60,11 @@ namespace Nez.Samples
 					var tag = FindTag(sprite, attack?.Animation);
 					var lastFrame = tag.To - tag.From;
 					var release = attack.Release;
-					if (attack.DamageZones == null || (attack.DamageZones.Length == 0 && release == null))
-						throw new InvalidDataException($"Hero '{Name}' attack '{tag.Name}' requires a damage zone or projectile.");
+					if (attack.DamageZones == null || (attack.DamageZones.Length == 0 && release == null && attack.Effect == null))
+						throw new InvalidDataException($"Hero '{Name}' attack '{tag.Name}' requires a damage zone, projectile or effect.");
+					if (attack.Effect != null && (string.IsNullOrWhiteSpace(attack.Effect.Texture)
+						|| attack.Effect.FirstFrame < 0 || attack.Effect.FirstFrame > lastFrame || attack.Effect.Heal < 0))
+						throw new InvalidDataException($"Hero '{Name}' attack '{tag.Name}' has invalid effect settings.");
 					if (release != null && (release.Frame < 0 || release.Frame > lastFrame || release.Scale <= 0 || release.Length <= 0))
 						throw new InvalidDataException($"Hero '{Name}' attack '{tag.Name}' has invalid projectile settings.");
 					foreach (var zone in attack.DamageZones)
@@ -70,7 +73,7 @@ namespace Nez.Samples
 							|| zone.Width <= 0 || zone.Height <= 0 || attack.Damage <= 0)
 							throw new InvalidDataException($"Hero '{Name}' attack '{tag.Name}' has an invalid damage zone.");
 					}
-					if (!keepAttackEffects && !string.IsNullOrEmpty(attack.HiddenLayer))
+					if ((!keepAttackEffects || attack.Effect != null) && !string.IsNullOrEmpty(attack.HiddenLayer))
 						for (var frame = tag.From; frame <= tag.To; frame++)
 							sprite.Frames[frame].Cels.RemoveAll(cel => cel.Layer.Name == attack.HiddenLayer);
 				}
@@ -107,6 +110,16 @@ namespace Nez.Samples
 		public HeroProjectileRelease Arrow { get; set; }
 		public HeroProjectileRelease Projectile { get; set; }
 		public HeroProjectileRelease Release => Projectile ?? Arrow;
+		public HeroAttackEffect Effect { get; set; }
+	}
+
+	sealed class HeroAttackEffect
+	{
+		public string Texture { get; set; }
+		public int FirstFrame { get; set; }
+		public float X { get; set; }
+		public float Y { get; set; }
+		public int Heal { get; set; }
 	}
 
 	sealed class HeroDamageZone

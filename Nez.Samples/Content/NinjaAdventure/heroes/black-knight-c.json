@@ -32,20 +32,26 @@
           ]
         },
         {
-          "animation": "Attack03",
+          "animation": "Attack03(No beam effects)",
           "locksMovement": true,
           "damage": 1,
           "damageZones": [
             { "firstFrame": 4, "lastFrame": 4, "x": -10, "y": -38, "width": 26, "height": 13 },
             { "firstFrame": 5, "lastFrame": 5, "x": 21, "y": -32, "width": 14, "height": 40 },
-            { "firstFrame": 6, "lastFrame": 6, "x": -18, "y": -50, "width": 66, "height": 58 },
-            { "firstFrame": 7, "lastFrame": 7, "x": -18, "y": -50, "width": 68, "height": 58 },
-            { "firstFrame": 8, "lastFrame": 8, "x": -19, "y": -50, "width": 67, "height": 58 },
-            { "firstFrame": 9, "lastFrame": 9, "x": 24, "y": -50, "width": 23, "height": 58 },
-            { "firstFrame": 10, "lastFrame": 10, "x": 24, "y": -37, "width": 23, "height": 45 },
-            { "firstFrame": 11, "lastFrame": 11, "x": 24, "y": -41, "width": 22, "height": 49 },
-            { "firstFrame": 12, "lastFrame": 12, "x": 31, "y": -21, "width": 12, "height": 29 }
-          ]
+            { "firstFrame": 6, "lastFrame": 6, "x": 25, "y": -48, "width": 24, "height": 57 },
+            { "firstFrame": 7, "lastFrame": 7, "x": 25, "y": -48, "width": 27, "height": 57 },
+            { "firstFrame": 8, "lastFrame": 8, "x": 25, "y": -48, "width": 24, "height": 57 },
+            { "firstFrame": 9, "lastFrame": 9, "x": 27, "y": -48, "width": 21, "height": 57 },
+            { "firstFrame": 10, "lastFrame": 10, "x": 27, "y": -34, "width": 21, "height": 43 },
+            { "firstFrame": 11, "lastFrame": 11, "x": 27, "y": -38, "width": 20, "height": 47 },
+            { "firstFrame": 12, "lastFrame": 12, "x": 34, "y": -18, "width": 10, "height": 27 }
+          ],
+          "effect": {
+            "texture": "Content/NinjaAdventure/projectiles/black-knight-c-beam.png",
+            "firstFrame": 6,
+            "x": 40,
+            "y": 2
+          }
         }
       ]
     }

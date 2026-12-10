@@ -20,17 +20,38 @@
           ]
         },
         {
-          "animation": "Attack02(With magic effects)",
+          "animation": "Attack02",
           "locksMovement": true,
           "damage": 1,
           "damageZones": [
-            { "firstFrame": 4, "lastFrame": 4, "x": 18, "y": -34, "width": 10, "height": 20 },
-            { "firstFrame": 5, "lastFrame": 5, "x": 18, "y": -33, "width": 9, "height": 26 },
-            { "firstFrame": 6, "lastFrame": 6, "x": 22, "y": -42, "width": 18, "height": 46 },
-            { "firstFrame": 7, "lastFrame": 7, "x": 16, "y": -43, "width": 27, "height": 54 },
-            { "firstFrame": 8, "lastFrame": 8, "x": 3, "y": -27, "width": 47, "height": 38 },
-            { "firstFrame": 9, "lastFrame": 9, "x": 3, "y": -30, "width": 47, "height": 41 }
-          ]
+            { "firstFrame": 4, "lastFrame": 4, "x": 19, "y": -33, "width": 8, "height": 18 },
+            { "firstFrame": 5, "lastFrame": 5, "x": 19, "y": -32, "width": 7, "height": 24 },
+            { "firstFrame": 6, "lastFrame": 6, "x": 23, "y": -41, "width": 16, "height": 44 },
+            { "firstFrame": 7, "lastFrame": 7, "x": 17, "y": -42, "width": 25, "height": 52 },
+            { "firstFrame": 8, "lastFrame": 8, "x": 4, "y": -26, "width": 45, "height": 36 },
+            { "firstFrame": 9, "lastFrame": 9, "x": 4, "y": -29, "width": 46, "height": 39 }
+          ],
+          "effect": {
+            "texture": "Content/NinjaAdventure/projectiles/necromancer-attack02-effect.png",
+            "firstFrame": 4,
+            "x": 24,
+            "y": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "Summon",
+      "attacks": [
+        {
+          "animation": "Summon(With magic effects)",
+          "locksMovement": true,
+          "hiddenLayer": "fx",
+          "effect": {
+            "texture": "Content/NinjaAdventure/projectiles/necromancer-sumon-effect.png",
+            "firstFrame": 6,
+            "x": 28
+          }
         }
       ]
     }

@@ -19,14 +19,22 @@
           ]
         },
         {
-          "animation": "Attack02",
+          "animation": "Attack02(No spike effects)",
           "locksMovement": true,
           "damage": 1,
           "damageZones": [
-            { "firstFrame": 4, "lastFrame": 4, "x": 3, "y": -15, "width": 44, "height": 23 },
-            { "firstFrame": 5, "lastFrame": 5, "x": 14, "y": -11, "width": 32, "height": 21 },
-            { "firstFrame": 6, "lastFrame": 8, "x": 13, "y": -13, "width": 34, "height": 21 }
-          ]
+            { "firstFrame": 4, "lastFrame": 4, "x": 15, "y": -9, "width": 31, "height": 16 },
+            { "firstFrame": 5, "lastFrame": 5, "x": 15, "y": -10, "width": 30, "height": 19 },
+            { "firstFrame": 6, "lastFrame": 6, "x": 14, "y": -12, "width": 32, "height": 19 },
+            { "firstFrame": 7, "lastFrame": 7, "x": 14, "y": -12, "width": 32, "height": 19 },
+            { "firstFrame": 8, "lastFrame": 8, "x": 14, "y": -12, "width": 32, "height": 19 }
+          ],
+          "effect": {
+            "texture": "Content/NinjaAdventure/projectiles/lava-slime-spike.png",
+            "firstFrame": 4,
+            "x": 30,
+            "y": 0
+          }
         }
       ]
     }

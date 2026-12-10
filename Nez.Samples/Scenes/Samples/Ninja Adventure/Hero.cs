@@ -19,6 +19,8 @@ namespace Nez.Samples
 		readonly Box _hitbox = new Box(1, 1);
 		readonly HashSet<INinjaDamageTarget> _hits = new HashSet<INinjaDamageTarget>();
 		HeroAttackDefinition _attack;
+		HeroEffectRenderer _effectRenderer;
+		bool _appliedHeal;
 		Vector2 _pendingProjectile;
 		int _weaponIndex;
 		int _requestedWeaponIndex;
@@ -71,6 +73,7 @@ namespace Nez.Samples
 
 		public void Deactivate()
 		{
+			ClearEffect();
 			_pendingProjectile = Vector2.Zero;
 			_attack = null;
 			_requestedWeaponIndex = _weaponIndex;
@@ -84,6 +87,7 @@ namespace Nez.Samples
 
 		public void PlayDamage(bool dead)
 		{
+			ClearEffect();
 			_pendingProjectile = Vector2.Zero;
 			_attack = null;
 			_animator.Play(dead ? _definition.Death : _definition.Hurt, SpriteAnimator.LoopMode.ClampForever);
@@ -98,6 +102,7 @@ namespace Nez.Samples
 			}
 
 			_attack = null;
+			ClearEffect();
 			if (_weaponIndex != _requestedWeaponIndex)
 			{
 				_weaponIndex = _requestedWeaponIndex;
@@ -112,8 +117,15 @@ namespace Nez.Samples
 				_attack = attacks[_nextAttackIndex];
 				_nextAttackIndex = (_nextAttackIndex + 1) % attacks.Length;
 				_hits.Clear();
+				_appliedHeal = false;
 				_pendingProjectile = _preview || _attack.Release == null ? Vector2.Zero : Vector2.Normalize(aim);
 				_animator.Play(_attack.Animation, SpriteAnimator.LoopMode.ClampForever);
+				if (_attack.Effect != null)
+				{
+					_effectRenderer ??= _animator.Entity.GetComponent<HeroEffectRenderer>()
+						?? _animator.Entity.AddComponent(new HeroEffectRenderer());
+					_effectRenderer.Show(_animator, _attack.Effect);
+				}
 				ApplyAttackFrame();
 				return;
 			}
@@ -124,10 +136,23 @@ namespace Nez.Samples
 				_animator.Play(animation);
 		}
 
+		void ClearEffect()
+		{
+			if (_effectRenderer != null)
+				_effectRenderer.Enabled = false;
+		}
+
 		void ApplyAttackFrame()
 		{
 			if (_preview || _attack == null)
 				return;
+
+			var effect = _attack.Effect;
+			if (!_appliedHeal && effect?.Heal > 0 && _animator.CurrentFrame >= effect.FirstFrame)
+			{
+				_animator.Entity.GetComponent<Ninja>()?.RestoreHealth(effect.Heal);
+				_appliedHeal = true;
+			}
 
 			var release = _attack.Release;
 			if (release != null && _pendingProjectile != Vector2.Zero && _animator.CurrentFrame >= release.Frame)
