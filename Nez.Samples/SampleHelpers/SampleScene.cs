@@ -214,8 +214,11 @@ namespace Nez.Samples
 			Graphics.Instance.Batcher.Draw(source, finalRenderDestinationRect, Color.White);
 			Graphics.Instance.Batcher.End();
 
+			RenderScreenOverlay(finalRenderDestinationRect, new Point(source.Width, source.Height));
 			_screenSpaceRenderer.Render(_scene);
 		}
+
+		protected virtual void RenderScreenOverlay(Rectangle destination, Point sourceSize) { }
 
 		#endregion
 	}

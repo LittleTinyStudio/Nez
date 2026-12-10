@@ -99,6 +99,9 @@ namespace Nez.Samples
 		}
 
 
+		protected override void RenderScreenOverlay(Rectangle destination, Point sourceSize)
+			=> Gallery?.RenderLabels(Camera, destination, sourceSize);
+
 		void AddPracticeTarget(Vector2 position)
 		{
 			var target = CreateEntity("practice-target", position);

@@ -56,6 +56,7 @@ namespace Nez
 			public const string BloodMonster = @"Content/NinjaAdventure/heroes/blood-monster.json";
 			public const string Plume = @"Content/NinjaAdventure/plume.png";
 			public const string HeroRoster = @"Content/NinjaAdventure/heroes/roster.json";
+			public const string GalleryFont = @"Content/NinjaAdventure/fonts/fusion-pixel.fnt";
 		}
 
 		public static class ParticleDesigner

@@ -102,15 +102,7 @@ namespace Nez.BitmapFonts
 				if (requiresTransformation)
 					Vector2Ext.Transform(ref p, ref _transformationMatrix, out p);
 
-				var destRect = RectangleExt.FromFloats
-				(
-					p.X, p.Y,
-					currentChar.Bounds.Width * scale.X,
-					currentChar.Bounds.Height * scale.Y
-				);
-
-				batcher.Draw(Textures[currentChar.TexturePage], destRect, currentChar.Bounds, color, rotation,
-					Vector2.Zero, effect, depth);
+				DrawGlyph(batcher, currentChar, p, color, rotation, scale, effect, depth);
 				previousCharacter = c;
 			}
 		}
@@ -314,18 +306,28 @@ namespace Nez.BitmapFonts
 			if (requiresTransformation)
 				Vector2Ext.Transform(ref p, ref _transformationMatrix, out p);
 
-			var destRect = RectangleExt.FromFloats
-			(
-				p.X, p.Y,
-				currentChar.Bounds.Width * scale.X,
-				currentChar.Bounds.Height * scale.Y
-			);
-
-			batcher.Draw(Textures[currentChar.TexturePage], destRect, currentChar.Bounds, color, rotation,
-				Vector2.Zero, effect, depth);
+			DrawGlyph(batcher, currentChar, p, color, rotation, scale, effect, depth);
 			
 			return currentChar;
 		}
 
+		void DrawGlyph(Batcher batcher, Character glyph, Vector2 position, Color color,
+			float rotation, Vector2 scale, SpriteEffects effect, float depth)
+		{
+			var bounds = glyph.Bounds;
+			if (bounds.Width == 0 || bounds.Height == 0)
+				return;
+
+			var texture = Textures[glyph.TexturePage];
+			if (scale == Vector2.One)
+			{
+				var destination = RectangleExt.FromFloats(position.X, position.Y, bounds.Width, bounds.Height);
+				batcher.Draw(texture, destination, bounds, color, rotation, Vector2.Zero, effect, depth);
+				return;
+			}
+
+			// Preserve subpixel glyph sizes when a bitmap font is scaled down.
+			batcher.Draw(texture, position, bounds, color, rotation, Vector2.Zero, scale, effect, depth, 0, 0, 0, 0);
+		}
 	}
 }

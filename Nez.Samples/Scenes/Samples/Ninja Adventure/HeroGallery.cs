@@ -13,6 +13,7 @@ namespace Nez.Samples
 		readonly string[] _names;
 		readonly Vector2[] _nameSizes;
 		readonly HeroGalleryActor[] _actors;
+		IFont _labelFont;
 
 		public override float Width => Columns * CellWidth;
 		public override float Height => ((_names.Length + Columns - 1) / Columns) * CellHeight;
@@ -51,37 +52,49 @@ namespace Nez.Samples
 
 		public override void OnAddedToEntity()
 		{
-			Material = new Material
-			{
-				SamplerState = new SamplerState
-				{
-					Filter = TextureFilter.Linear,
-					AddressU = TextureAddressMode.Clamp,
-					AddressV = TextureAddressMode.Clamp
-				}
-			};
-			var font = Graphics.Instance.BitmapFont;
+			_labelFont = Entity.Scene.Content.LoadBitmapFont(Nez.Content.NinjaAdventure.GalleryFont, premultiplyAlpha: true);
 			for (var i = 0; i < _names.Length; i++)
-				_nameSizes[i] = font.MeasureString(_names[i]);
+				_nameSizes[i] = _labelFont.MeasureString(_names[i]);
 		}
-
-		public override void OnRemovedFromEntity() => Material?.Dispose();
 
 		public override void Render(Batcher batcher, Camera camera)
 		{
-			var font = Graphics.Instance.BitmapFont;
 			for (var i = 0; i < _names.Length; i++)
 			{
 				var position = Entity.Position + CellOffset(i);
 				var cell = new RectangleF(position.X + 1, position.Y + 1, CellWidth - 2, CellHeight - 2);
 				batcher.DrawRect(cell.X, cell.Y, cell.Width, cell.Height, new Color(39, 34, 46));
 				batcher.DrawHollowRect(cell, new Color(111, 92, 110));
+			}
+		}
+
+		public void RenderLabels(Camera camera, Rectangle destination, Point sourceSize)
+		{
+			if (_labelFont == null || !camera.Bounds.Intersects(Bounds))
+				return;
+
+			var sceneScale = new Vector2(destination.Width / (float)sourceSize.X, destination.Height / (float)sourceSize.Y);
+			var viewportOffset = new Vector2(destination.X, destination.Y);
+			var maxScale = Math.Max(1f, MathF.Floor(sceneScale.Y * 0.7f));
+			var batcher = Graphics.Instance.Batcher;
+			batcher.Begin(BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None,
+				RasterizerState.CullNone, null);
+			for (var i = 0; i < _names.Length; i++)
+			{
 				var size = _nameSizes[i];
-				var scale = Math.Min(0.8f, (CellWidth - 6) / size.X);
-				var label = position + new Vector2(CellWidth / 2, CellHeight - 3);
-				batcher.DrawString(font, _names[i], label, Color.White, 0, new Vector2(size.X / 2, size.Y),
+				var fit = (CellWidth - 6) * sceneScale.X / size.X;
+				var scale = Math.Min(maxScale, fit >= 1f ? MathF.Floor(fit) : fit);
+				var label = Entity.Position + CellOffset(i) + new Vector2(CellWidth / 2, CellHeight - 3);
+				var anchor = viewportOffset + camera.WorldToScreenPoint(label) * sceneScale;
+				var position = anchor - size * scale * new Vector2(0.5f, 1);
+				position = new Vector2(MathF.Round(position.X), MathF.Round(position.Y));
+				if (position.X < destination.Left || position.Y < destination.Top
+					|| position.X + size.X * scale > destination.Right || position.Y + size.Y * scale > destination.Bottom)
+					continue;
+				batcher.DrawString(_labelFont, _names[i], position, Color.White, 0, Vector2.Zero,
 					new Vector2(scale), SpriteEffects.None, 0);
 			}
+			batcher.End();
 		}
 	}
 
