@@ -19,10 +19,10 @@ namespace Nez.Samples
 		internal string ShotStatus => _shot != NinjaShot.Burst ? _shot.ToString()
 			: _charge >= BurstChargeTime ? "Burst ready - release"
 			: _charge > 0 ? "Burst charging" : "Burst - hold to charge";
-		internal string WeaponStatus => _useSoldier ? $"Soldier | {_soldier.WeaponName}" : $"Ninja | Shot: {ShotStatus}";
+		internal string WeaponStatus => _useSoldier ? $"{_soldier.Name} | {_soldier.WeaponName}" : $"Ninja | Shot: {ShotStatus}";
 
 		SpriteAnimator _animator;
-		Soldier _soldier;
+		Hero _soldier;
 		bool _useSoldier;
 
 		SubpixelVector2 _subpixelV2 = new SubpixelVector2();
@@ -89,17 +89,17 @@ namespace Nez.Samples
 				sprites[13]
 			});
 
-			_soldier = new Soldier((NinjaAdventureScene)Entity.Scene, _animator, shadow);
+			_soldier = new Hero((NinjaAdventureScene)Entity.Scene, _animator, shadow, Nez.Content.NinjaAdventure.Soldier);
 			_soldier.WeaponChanged += () => ShotChanged?.Invoke();
 			SetupInput();
 		}
 
-		internal void TakeDamage()
+		internal void TakeDamage(int damage)
 		{
 			if (Health == 0)
 				return;
 
-			Health--;
+			Health = Math.Max(0, Health - damage);
 			_hurtTime = Health == 0 ? 0.75f : 0.2f;
 			if (_useSoldier)
 				_soldier.PlayDamage(Health == 0);
@@ -126,8 +126,8 @@ namespace Nez.Samples
 
 		public override void DebugRender(Batcher batcher)
 		{
-			if (_useSoldier && _soldier.TryGetSwordZone(out var zone))
-				batcher.DrawHollowRect(zone, Color.Gold);
+			if (_useSoldier)
+				_soldier.DebugRender(batcher);
 		}
 
 		void SetupInput()
@@ -198,7 +198,7 @@ namespace Nez.Samples
 				if (Input.IsKeyPressed(Keys.Q) || gamepad.IsButtonPressed(Buttons.RightShoulder))
 					_soldier.ToggleWeapon();
 				_soldier.Update(moveDir, aim);
-				if (_soldier.IsAttacking)
+				if (_soldier.LocksMovement)
 					return;
 			}
 

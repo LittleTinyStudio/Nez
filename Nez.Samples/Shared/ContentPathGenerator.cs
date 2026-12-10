@@ -53,9 +53,9 @@ namespace Nez
 			}
 
 			public const string Arrow = @"Content/NinjaAdventure/arrow.png";
-			public const string BloodMonster = @"Content/NinjaAdventure/characters/BloodMonster.aseprite";
+			public const string BloodMonster = @"Content/NinjaAdventure/heroes/blood-monster.json";
 			public const string Plume = @"Content/NinjaAdventure/plume.png";
-			public const string Soldier = @"Content/NinjaAdventure/characters/Soldier.aseprite";
+			public const string Soldier = @"Content/NinjaAdventure/heroes/soldier.json";
 		}
 
 		public static class ParticleDesigner

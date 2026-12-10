@@ -1,0 +1,38 @@
+{
+  "name": "Blood Monster",
+  "sprite": "Content/NinjaAdventure/characters/BloodMonster.aseprite",
+  "idle": "Idle",
+  "walk": "Walk",
+  "hurt": "Hurt",
+  "death": "Death",
+  "enemy": {
+    "health": 3,
+    "colliderRadius": 8,
+    "aggroDistance": 80,
+    "moveSpeed": 52,
+    "attackRecovery": 0.45
+  },
+  "weapons": [
+    {
+      "name": "Claws",
+      "attacks": [
+        {
+          "animation": "Attack01",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 4, "lastFrame": 6, "x": 7, "y": -18, "width": 16, "height": 25 }
+          ]
+        },
+        {
+          "animation": "Attack02",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 5, "lastFrame": 6, "x": 5, "y": -10, "width": 27, "height": 14 }
+          ]
+        }
+      ]
+    }
+  ]
+}

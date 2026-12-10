@@ -1,0 +1,44 @@
+{
+  "name": "Soldier",
+  "sprite": "Content/NinjaAdventure/characters/Soldier.aseprite",
+  "spriteOffsetX": 6,
+  "idle": "Idle",
+  "walk": "Walk",
+  "hurt": "Hurt",
+  "death": "Death",
+  "weapons": [
+    {
+      "name": "Bow",
+      "attacks": [
+        {
+          "animation": "Attack03",
+          "locksMovement": true,
+          "hiddenLayer": "fx",
+          "arrow": { "frame": 7, "nockX": 10.5, "nockY": 19.5 }
+        }
+      ]
+    },
+    {
+      "name": "Sword",
+      "attacks": [
+        {
+          "animation": "Attack01",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 3, "lastFrame": 4, "x": 2, "y": -8, "width": 20, "height": 22 }
+          ]
+        },
+        {
+          "animation": "Attack02",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 3, "lastFrame": 3, "x": 8, "y": -10, "width": 20, "height": 20 },
+            { "firstFrame": 4, "lastFrame": 4, "x": 9, "y": -5, "width": 19, "height": 17 }
+          ]
+        }
+      ]
+    }
+  ]
+}
