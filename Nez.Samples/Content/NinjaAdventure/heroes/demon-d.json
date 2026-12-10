@@ -1,0 +1,51 @@
+{
+  "name": "Demon D",
+  "sprite": "Content/NinjaAdventure/characters/Demon_D.aseprite",
+  "idle": "Idle",
+  "walk": "Walk",
+  "hurt": "Hurt",
+  "death": "Death",
+  "weapons": [
+    {
+      "name": "Claws",
+      "attacks": [
+        {
+          "animation": "Attack01",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 7, "lastFrame": 7, "x": 11, "y": -15, "width": 26, "height": 25 },
+            { "firstFrame": 8, "lastFrame": 8, "x": 11, "y": -22, "width": 27, "height": 32 },
+            { "firstFrame": 9, "lastFrame": 9, "x": 14, "y": -18, "width": 25, "height": 28 }
+          ]
+        },
+        {
+          "animation": "Attack02",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 5, "lastFrame": 5, "x": -9, "y": -6, "width": 41, "height": 31 },
+            { "firstFrame": 6, "lastFrame": 6, "x": -10, "y": 11, "width": 37, "height": 14 },
+            { "firstFrame": 8, "lastFrame": 8, "x": 5, "y": -15, "width": 14, "height": 37 },
+            { "firstFrame": 14, "lastFrame": 14, "x": -1, "y": -33, "width": 38, "height": 43 },
+            { "firstFrame": 15, "lastFrame": 15, "x": 6, "y": -29, "width": 32, "height": 39 },
+            { "firstFrame": 16, "lastFrame": 16, "x": 14, "y": -18, "width": 25, "height": 28 }
+          ]
+        },
+        {
+          "animation": "Attack03",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 4, "lastFrame": 4, "x": -31, "y": -18, "width": 27, "height": 17 },
+            { "firstFrame": 5, "lastFrame": 5, "x": -35, "y": -13, "width": 34, "height": 9 },
+            { "firstFrame": 6, "lastFrame": 6, "x": -39, "y": -10, "width": 41, "height": 3 },
+            { "firstFrame": 8, "lastFrame": 8, "x": 7, "y": -35, "width": 31, "height": 45 },
+            { "firstFrame": 9, "lastFrame": 9, "x": -2, "y": -37, "width": 42, "height": 47 },
+            { "firstFrame": 10, "lastFrame": 10, "x": -1, "y": -39, "width": 41, "height": 49 }
+          ]
+        }
+      ]
+    }
+  ]
+}

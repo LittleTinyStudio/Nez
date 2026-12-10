@@ -1,0 +1,33 @@
+{
+  "name": "Ghostfire",
+  "sprite": "Content/NinjaAdventure/characters/Ghostfire.aseprite",
+  "idle": "Flying",
+  "walk": "Flying",
+  "hurt": "Hurt",
+  "death": "Death",
+  "weapons": [
+    {
+      "name": "Flame",
+      "attacks": [
+        {
+          "animation": "Attack01",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 3, "lastFrame": 3, "x": -16, "y": -9, "width": 17, "height": 8 }
+          ]
+        },
+        {
+          "animation": "Attack02",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 3, "lastFrame": 3, "x": 0, "y": -16, "width": 50, "height": 18 },
+            { "firstFrame": 4, "lastFrame": 4, "x": -2, "y": -19, "width": 52, "height": 24 },
+            { "firstFrame": 5, "lastFrame": 5, "x": 15, "y": -9, "width": 35, "height": 3 }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Hellbat",
+  "sprite": "Content/NinjaAdventure/characters/Hellbat.aseprite",
+  "idle": "Flying",
+  "walk": "Flying",
+  "hurt": "Hurt",
+  "death": "Death",
+  "weapons": [
+    {
+      "name": "Fangs",
+      "attacks": [
+        {
+          "animation": "Attack01",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 3, "lastFrame": 3, "x": -14, "y": -8, "width": 42, "height": 13 },
+            { "firstFrame": 4, "lastFrame": 4, "x": 20, "y": -7, "width": 9, "height": 8 }
+          ]
+        },
+        {
+          "animation": "Attack02",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 4, "lastFrame": 4, "x": -31, "y": -11, "width": 72, "height": 21 },
+            { "firstFrame": 5, "lastFrame": 5, "x": -23, "y": -2, "width": 53, "height": 16 }
+          ]
+        }
+      ]
+    }
+  ]
+}

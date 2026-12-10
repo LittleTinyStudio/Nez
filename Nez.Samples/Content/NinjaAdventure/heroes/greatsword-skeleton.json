@@ -1,0 +1,47 @@
+{
+  "name": "Greatsword Skeleton",
+  "sprite": "Content/NinjaAdventure/characters/Greatsword Skeleton.aseprite",
+  "idle": "Idle",
+  "walk": "Walk",
+  "hurt": "Hurt",
+  "death": "Death",
+  "weapons": [
+    {
+      "name": "Sword",
+      "attacks": [
+        {
+          "animation": "Attack01",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 3, "lastFrame": 3, "x": -16, "y": 6, "width": 22, "height": 14 },
+            { "firstFrame": 4, "lastFrame": 4, "x": 6, "y": 6, "width": 26, "height": 14 },
+            { "firstFrame": 5, "lastFrame": 5, "x": 13, "y": -10, "width": 28, "height": 24 },
+            { "firstFrame": 6, "lastFrame": 6, "x": 18, "y": -10, "width": 21, "height": 13 }
+          ]
+        },
+        {
+          "animation": "Attack02",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 6, "lastFrame": 6, "x": 11, "y": -29, "width": 31, "height": 30 },
+            { "firstFrame": 7, "lastFrame": 7, "x": 15, "y": -16, "width": 32, "height": 25 },
+            { "firstFrame": 8, "lastFrame": 8, "x": 15, "y": -7, "width": 31, "height": 16 },
+            { "firstFrame": 9, "lastFrame": 9, "x": 34, "y": 3, "width": 12, "height": 6 }
+          ]
+        },
+        {
+          "animation": "Attack03",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 4, "lastFrame": 4, "x": -1, "y": 0, "width": 39, "height": 7 },
+            { "firstFrame": 5, "lastFrame": 5, "x": 12, "y": -5, "width": 19, "height": 17 },
+            { "firstFrame": 6, "lastFrame": 6, "x": 21, "y": -7, "width": 3, "height": 21 }
+          ]
+        }
+      ]
+    }
+  ]
+}

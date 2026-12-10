@@ -1,0 +1,43 @@
+{
+  "name": "Minotaur",
+  "sprite": "Content/NinjaAdventure/characters/Minotaur.aseprite",
+  "idle": "Idle",
+  "walk": "Walk",
+  "hurt": "Hurt",
+  "death": "Death",
+  "weapons": [
+    {
+      "name": "Axe",
+      "attacks": [
+        {
+          "animation": "Attack01",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 5, "lastFrame": 5, "x": -12, "y": -31, "width": 49, "height": 41 },
+            { "firstFrame": 6, "lastFrame": 6, "x": 19, "y": -28, "width": 21, "height": 39 }
+          ]
+        },
+        {
+          "animation": "Attack02",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 4, "lastFrame": 4, "x": -5, "y": -2, "width": 41, "height": 17 },
+            { "firstFrame": 5, "lastFrame": 5, "x": 21, "y": -3, "width": 24, "height": 7 },
+            { "firstFrame": 6, "lastFrame": 6, "x": 30, "y": -3, "width": 15, "height": 5 }
+          ]
+        },
+        {
+          "animation": "Attack03",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 4, "lastFrame": 4, "x": 4, "y": -18, "width": 31, "height": 37 },
+            { "firstFrame": 5, "lastFrame": 5, "x": 10, "y": -22, "width": 27, "height": 28 }
+          ]
+        }
+      ]
+    }
+  ]
+}

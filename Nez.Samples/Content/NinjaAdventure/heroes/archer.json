@@ -1,0 +1,27 @@
+{
+  "name": "Archer",
+  "sprite": "Content/NinjaAdventure/characters/Archer.aseprite",
+  "idle": "Idle",
+  "walk": "Walk",
+  "hurt": "Hurt",
+  "death": "Death",
+  "weapons": [
+    {
+      "name": "Bow",
+      "attacks": [
+        {
+          "animation": "Attack01",
+          "locksMovement": true,
+          "hiddenLayer": "fx",
+          "arrow": { "frame": 6, "nockX": 49, "nockY": 50, "scale": 1 }
+        },
+        {
+          "animation": "Attack02",
+          "locksMovement": true,
+          "hiddenLayer": "fx",
+          "arrow": { "frame": 9, "nockX": 49, "nockY": 50, "scale": 1 }
+        }
+      ]
+    }
+  ]
+}

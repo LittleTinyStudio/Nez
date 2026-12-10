@@ -15,25 +15,34 @@ namespace Nez.Samples
 		readonly SpriteMime _shadow;
 		readonly SpriteAtlas _atlas;
 		readonly Material _material;
+		readonly bool _preview;
 		readonly Box _hitbox = new Box(1, 1);
 		readonly HashSet<INinjaDamageTarget> _hits = new HashSet<INinjaDamageTarget>();
 		HeroAttackDefinition _attack;
-		Vector2 _pendingArrow;
+		Vector2 _pendingProjectile;
 		int _weaponIndex;
 		int _requestedWeaponIndex;
 		int _nextAttackIndex;
+		bool _animationsRegistered;
 
 		public string Name => _definition.Name;
 		public string WeaponName => _definition.Weapons[_weaponIndex].Name;
+		public int FrameWidth => _atlas.Sprites[0].SourceRect.Width;
 		public event Action WeaponChanged;
 
 		public Hero(NinjaAdventureScene scene, SpriteAnimator animator, SpriteMime shadow, string configurationPath)
+			: this(scene, animator, HeroDefinition.Load(scene.Content, configurationPath), shadow)
+		{
+		}
+
+		public Hero(NinjaAdventureScene scene, SpriteAnimator animator, HeroDefinition definition, SpriteMime shadow = null, bool preview = false)
 		{
 			_scene = scene;
 			_animator = animator;
 			_shadow = shadow;
-			_definition = HeroDefinition.Load(scene.Content, configurationPath);
-			_atlas = _definition.CreateAtlas();
+			_definition = definition;
+			_preview = preview;
+			_atlas = _definition.CreateAtlas(keepAttackEffects: preview);
 			_material = new Material(new BlendState
 			{
 				ColorSourceBlend = Blend.SourceAlpha,
@@ -41,7 +50,6 @@ namespace Nez.Samples
 				AlphaSourceBlend = Blend.One,
 				AlphaDestinationBlend = Blend.InverseSourceAlpha
 			});
-			_animator.AddAnimationsFromAtlas(_atlas);
 		}
 
 		public bool IsPlayingAction => _animator.IsRunning && _animator.CurrentLoopMode == SpriteAnimator.LoopMode.ClampForever;
@@ -51,6 +59,11 @@ namespace Nez.Samples
 
 		public void Activate(float facingX)
 		{
+			if (!_animationsRegistered)
+			{
+				_animator.AddAnimationsFromAtlas(_atlas);
+				_animationsRegistered = true;
+			}
 			_animator.Material = _material;
 			Face(facingX < 0 ? -1 : 1);
 			_animator.Play(_definition.Idle);
@@ -58,18 +71,20 @@ namespace Nez.Samples
 
 		public void Deactivate()
 		{
-			_pendingArrow = Vector2.Zero;
+			_pendingProjectile = Vector2.Zero;
 			_attack = null;
 			_requestedWeaponIndex = _weaponIndex;
 			_nextAttackIndex = 0;
 			_animator.Material = Material.DefaultMaterial;
 			_animator.FlipX = false;
-			_animator.LocalOffset = _shadow.LocalOffset = Vector2.Zero;
+			_animator.LocalOffset = Vector2.Zero;
+			if (_shadow != null)
+				_shadow.LocalOffset = Vector2.Zero;
 		}
 
 		public void PlayDamage(bool dead)
 		{
-			_pendingArrow = Vector2.Zero;
+			_pendingProjectile = Vector2.Zero;
 			_attack = null;
 			_animator.Play(dead ? _definition.Death : _definition.Hurt, SpriteAnimator.LoopMode.ClampForever);
 		}
@@ -97,7 +112,7 @@ namespace Nez.Samples
 				_attack = attacks[_nextAttackIndex];
 				_nextAttackIndex = (_nextAttackIndex + 1) % attacks.Length;
 				_hits.Clear();
-				_pendingArrow = _attack.Arrow == null ? Vector2.Zero : Vector2.Normalize(aim);
+				_pendingProjectile = _preview || _attack.Release == null ? Vector2.Zero : Vector2.Normalize(aim);
 				_animator.Play(_attack.Animation, SpriteAnimator.LoopMode.ClampForever);
 				ApplyAttackFrame();
 				return;
@@ -111,18 +126,18 @@ namespace Nez.Samples
 
 		void ApplyAttackFrame()
 		{
-			if (_attack == null)
+			if (_preview || _attack == null)
 				return;
 
-			var arrow = _attack.Arrow;
-			if (arrow != null && _pendingArrow != Vector2.Zero && _animator.CurrentFrame >= arrow.Frame)
+			var release = _attack.Release;
+			if (release != null && _pendingProjectile != Vector2.Zero && _animator.CurrentFrame >= release.Frame)
 			{
-				var nockOffset = new Vector2(arrow.NockX, arrow.NockY) - _animator.Origin;
+				var nockOffset = new Vector2(release.NockX, release.NockY) - _animator.Origin;
 				if (_animator.FlipX)
 					nockOffset.X = -nockOffset.X;
 				var nock = _animator.Entity.Position + _animator.LocalOffset + nockOffset;
-				_scene.FireArrow(nock, _pendingArrow);
-				_pendingArrow = Vector2.Zero;
+				_scene.FireProjectile(nock, _pendingProjectile, release);
+				_pendingProjectile = Vector2.Zero;
 			}
 
 			foreach (var zone in _attack.DamageZones)
@@ -162,12 +177,18 @@ namespace Nez.Samples
 			if (x == 0)
 				return;
 			_animator.FlipX = x < 0;
-			// Align the body in the 32x32 frame with the player collider on either facing.
-			_animator.LocalOffset = _shadow.LocalOffset = new Vector2(x < 0 ? -_definition.SpriteOffsetX : _definition.SpriteOffsetX, 0);
+			// Mirror the configured sprite alignment with the hero's facing.
+			var offset = _definition.SpriteOffsetX * _animator.Entity.Scale.X;
+			_animator.LocalOffset = new Vector2(x < 0 ? -offset : offset, 0);
+			if (_shadow != null)
+				_shadow.LocalOffset = _animator.LocalOffset;
 		}
 
 		public void Dispose()
 		{
+			if (_animationsRegistered)
+				foreach (var animation in _atlas.AnimationNames)
+					_animator.Animations.Remove(animation);
 			((IDisposable)_atlas).Dispose();
 			_material.Dispose();
 		}

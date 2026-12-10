@@ -1,0 +1,55 @@
+{
+  "name": "Swordsman",
+  "sprite": "Content/NinjaAdventure/characters/Swordsman.aseprite",
+  "idle": "Idle",
+  "walk": "Walk",
+  "hurt": "Hurt",
+  "death": "Death",
+  "weapons": [
+    {
+      "name": "Sword",
+      "attacks": [
+        {
+          "animation": "Attack01",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 3, "lastFrame": 3, "x": -11, "y": -7, "width": 42, "height": 18 },
+            { "firstFrame": 4, "lastFrame": 4, "x": -11, "y": -4, "width": 42, "height": 15 }
+          ]
+        },
+        {
+          "animation": "Attack02",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 3, "lastFrame": 3, "x": 6, "y": -20, "width": 32, "height": 32 },
+            { "firstFrame": 4, "lastFrame": 4, "x": 21, "y": -20, "width": 16, "height": 30 },
+            { "firstFrame": 6, "lastFrame": 6, "x": 5, "y": -7, "width": 35, "height": 20 },
+            { "firstFrame": 7, "lastFrame": 7, "x": -11, "y": -8, "width": 51, "height": 20 },
+            { "firstFrame": 8, "lastFrame": 8, "x": 20, "y": -9, "width": 21, "height": 22 },
+            { "firstFrame": 12, "lastFrame": 12, "x": 7, "y": -17, "width": 39, "height": 30 },
+            { "firstFrame": 13, "lastFrame": 13, "x": 8, "y": -12, "width": 33, "height": 22 }
+          ]
+        },
+        {
+          "animation": "Attack3",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 2, "lastFrame": 2, "x": -3, "y": -7, "width": 15, "height": 15 },
+            { "firstFrame": 3, "lastFrame": 3, "x": -1, "y": -5, "width": 11, "height": 11 },
+            { "firstFrame": 4, "lastFrame": 4, "x": 2, "y": -2, "width": 5, "height": 5 },
+            { "firstFrame": 5, "lastFrame": 5, "x": 2, "y": -8, "width": 28, "height": 14 },
+            { "firstFrame": 6, "lastFrame": 6, "x": 7, "y": -7, "width": 23, "height": 5 },
+            { "firstFrame": 7, "lastFrame": 7, "x": 4, "y": -7, "width": 33, "height": 16 },
+            { "firstFrame": 8, "lastFrame": 8, "x": 9, "y": -7, "width": 32, "height": 15 },
+            { "firstFrame": 9, "lastFrame": 9, "x": 5, "y": -8, "width": 30, "height": 15 },
+            { "firstFrame": 10, "lastFrame": 10, "x": 13, "y": -7, "width": 25, "height": 14 },
+            { "firstFrame": 11, "lastFrame": 11, "x": 9, "y": -5, "width": 24, "height": 11 }
+          ]
+        }
+      ]
+    }
+  ]
+}

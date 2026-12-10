@@ -1,0 +1,21 @@
+{
+  "name": "Skeleton Archer",
+  "sprite": "Content/NinjaAdventure/characters/Skeleton Archer.aseprite",
+  "idle": "Idle",
+  "walk": "Walk",
+  "hurt": "Hurt",
+  "death": "Death",
+  "weapons": [
+    {
+      "name": "Bow",
+      "attacks": [
+        {
+          "animation": "Attack",
+          "locksMovement": true,
+          "hiddenLayer": "fx",
+          "arrow": { "frame": 6, "nockX": 49, "nockY": 50, "scale": 1 }
+        }
+      ]
+    }
+  ]
+}

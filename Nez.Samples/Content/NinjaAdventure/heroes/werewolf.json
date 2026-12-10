@@ -1,0 +1,38 @@
+{
+  "name": "Werewolf",
+  "sprite": "Content/NinjaAdventure/characters/Werewolf.aseprite",
+  "idle": "Idle",
+  "walk": "Walk",
+  "hurt": "Hurt",
+  "death": "Death",
+  "weapons": [
+    {
+      "name": "Claws",
+      "attacks": [
+        {
+          "animation": "Attack01",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 5, "lastFrame": 5, "x": 7, "y": -18, "width": 21, "height": 25 },
+            { "firstFrame": 6, "lastFrame": 6, "x": 13, "y": -16, "width": 15, "height": 23 }
+          ]
+        },
+        {
+          "animation": "Attack02",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 5, "lastFrame": 5, "x": -13, "y": -6, "width": 14, "height": 12 },
+            { "firstFrame": 6, "lastFrame": 6, "x": -17, "y": -6, "width": 15, "height": 12 },
+            { "firstFrame": 7, "lastFrame": 7, "x": 13, "y": -23, "width": 15, "height": 39 },
+            { "firstFrame": 8, "lastFrame": 8, "x": -2, "y": -4, "width": 40, "height": 20 },
+            { "firstFrame": 9, "lastFrame": 9, "x": 16, "y": -13, "width": 22, "height": 27 },
+            { "firstFrame": 10, "lastFrame": 10, "x": 10, "y": -16, "width": 16, "height": 30 },
+            { "firstFrame": 11, "lastFrame": 11, "x": -5, "y": -13, "width": 43, "height": 25 }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "name": "Demon B",
+  "sprite": "Content/NinjaAdventure/characters/Demon_B.aseprite",
+  "idle": "Idle",
+  "walk": "Walk",
+  "hurt": "Hurt",
+  "death": "Death",
+  "weapons": [
+    {
+      "name": "Claws",
+      "attacks": [
+        {
+          "animation": "Attack01",
+          "locksMovement": true,
+          "hiddenLayer": "fx",
+          "projectile": {
+            "frame": 6,
+            "nockX": 48,
+            "nockY": 50,
+            "scale": 1,
+            "texture": "Content/NinjaAdventure/demon-arrow.png",
+            "tipX": 28,
+            "length": 21
+          }
+        },
+        {
+          "animation": "Attack02",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 3, "lastFrame": 3, "x": 10, "y": -8, "width": 13, "height": 11 }
+          ]
+        }
+      ]
+    }
+  ]
+}

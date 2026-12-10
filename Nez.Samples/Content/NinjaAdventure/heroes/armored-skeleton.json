@@ -1,0 +1,39 @@
+{
+  "name": "Armored Skeleton",
+  "sprite": "Content/NinjaAdventure/characters/Armored Skeleton.aseprite",
+  "idle": "Idle",
+  "walk": "Walk",
+  "hurt": "Hurt",
+  "death": "Death",
+  "weapons": [
+    {
+      "name": "Sword",
+      "attacks": [
+        {
+          "animation": "Attack01",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 4, "lastFrame": 4, "x": 9, "y": -2, "width": 27, "height": 12 },
+            { "firstFrame": 5, "lastFrame": 5, "x": 13, "y": -5, "width": 20, "height": 17 }
+          ]
+        },
+        {
+          "animation": "Attack02",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 1, "lastFrame": 1, "x": -11, "y": -18, "width": 33, "height": 31 },
+            { "firstFrame": 2, "lastFrame": 2, "x": -15, "y": -17, "width": 38, "height": 32 },
+            { "firstFrame": 3, "lastFrame": 3, "x": -12, "y": -18, "width": 33, "height": 34 },
+            { "firstFrame": 4, "lastFrame": 4, "x": -12, "y": -19, "width": 37, "height": 37 },
+            { "firstFrame": 5, "lastFrame": 5, "x": -11, "y": -18, "width": 33, "height": 31 },
+            { "firstFrame": 6, "lastFrame": 6, "x": -15, "y": -17, "width": 38, "height": 32 },
+            { "firstFrame": 7, "lastFrame": 7, "x": -12, "y": -18, "width": 33, "height": 34 },
+            { "firstFrame": 8, "lastFrame": 8, "x": -12, "y": -19, "width": 37, "height": 37 }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "name": "Lancer",
+  "sprite": "Content/NinjaAdventure/characters/Lancer.aseprite",
+  "idle": "Idle",
+  "walk": "Walk01",
+  "hurt": "Hurt",
+  "death": "Death",
+  "weapons": [
+    {
+      "name": "Lance",
+      "attacks": [
+        {
+          "animation": "Attack01",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 3, "lastFrame": 3, "x": 9, "y": -8, "width": 32, "height": 8 },
+            { "firstFrame": 4, "lastFrame": 4, "x": 19, "y": -8, "width": 20, "height": 6 }
+          ]
+        },
+        {
+          "animation": "Attack02",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 2, "lastFrame": 2, "x": 21, "y": -17, "width": 20, "height": 23 },
+            { "firstFrame": 3, "lastFrame": 3, "x": -6, "y": -22, "width": 43, "height": 29 },
+            { "firstFrame": 4, "lastFrame": 4, "x": 6, "y": -18, "width": 31, "height": 24 },
+            { "firstFrame": 5, "lastFrame": 5, "x": 6, "y": -15, "width": 31, "height": 19 },
+            { "firstFrame": 6, "lastFrame": 6, "x": 11, "y": -12, "width": 26, "height": 14 }
+          ]
+        },
+        {
+          "animation": "Attack03",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 0, "lastFrame": 0, "x": 6, "y": -14, "width": 32, "height": 16 },
+            { "firstFrame": 1, "lastFrame": 1, "x": 7, "y": -11, "width": 29, "height": 10 },
+            { "firstFrame": 2, "lastFrame": 2, "x": 7, "y": -10, "width": 29, "height": 10 },
+            { "firstFrame": 3, "lastFrame": 3, "x": 4, "y": -7, "width": 32, "height": 4 },
+            { "firstFrame": 4, "lastFrame": 4, "x": 6, "y": -13, "width": 32, "height": 16 },
+            { "firstFrame": 5, "lastFrame": 5, "x": 7, "y": -10, "width": 29, "height": 10 },
+            { "firstFrame": 6, "lastFrame": 6, "x": 7, "y": -11, "width": 29, "height": 10 },
+            { "firstFrame": 7, "lastFrame": 7, "x": 4, "y": -8, "width": 32, "height": 4 }
+          ]
+        }
+      ]
+    }
+  ]
+}

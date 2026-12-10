@@ -1,0 +1,51 @@
+{
+  "name": "Elite Orc",
+  "sprite": "Content/NinjaAdventure/characters/Elite Orc.aseprite",
+  "idle": "Idle",
+  "walk": "Walk",
+  "hurt": "Hurt",
+  "death": "Death",
+  "weapons": [
+    {
+      "name": "Axe",
+      "attacks": [
+        {
+          "animation": "Attack01",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 3, "lastFrame": 3, "x": -10, "y": -7, "width": 42, "height": 23 },
+            { "firstFrame": 4, "lastFrame": 4, "x": -10, "y": 2, "width": 37, "height": 14 }
+          ]
+        },
+        {
+          "animation": "Attack02",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 1, "lastFrame": 1, "x": -5, "y": -10, "width": 37, "height": 19 },
+            { "firstFrame": 2, "lastFrame": 2, "x": -28, "y": -5, "width": 54, "height": 15 },
+            { "firstFrame": 3, "lastFrame": 3, "x": -28, "y": -6, "width": 47, "height": 16 },
+            { "firstFrame": 4, "lastFrame": 4, "x": -18, "y": -14, "width": 47, "height": 16 },
+            { "firstFrame": 5, "lastFrame": 5, "x": -5, "y": -10, "width": 37, "height": 19 },
+            { "firstFrame": 6, "lastFrame": 6, "x": -28, "y": -5, "width": 54, "height": 15 },
+            { "firstFrame": 7, "lastFrame": 7, "x": -28, "y": -6, "width": 47, "height": 16 },
+            { "firstFrame": 8, "lastFrame": 8, "x": -18, "y": -14, "width": 47, "height": 16 },
+            { "firstFrame": 9, "lastFrame": 9, "x": -5, "y": -10, "width": 37, "height": 19 },
+            { "firstFrame": 10, "lastFrame": 10, "x": 5, "y": -1, "width": 6, "height": 3 }
+          ]
+        },
+        {
+          "animation": "Attack03",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 4, "lastFrame": 4, "x": 10, "y": -36, "width": 24, "height": 46 },
+            { "firstFrame": 5, "lastFrame": 5, "x": 16, "y": -33, "width": 19, "height": 44 },
+            { "firstFrame": 6, "lastFrame": 6, "x": 15, "y": -10, "width": 20, "height": 21 }
+          ]
+        }
+      ]
+    }
+  ]
+}

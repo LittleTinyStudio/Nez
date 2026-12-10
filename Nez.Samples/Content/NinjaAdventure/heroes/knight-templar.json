@@ -1,0 +1,46 @@
+{
+  "name": "Knight Templar",
+  "sprite": "Content/NinjaAdventure/characters/Knight Templar.aseprite",
+  "idle": "Idle",
+  "walk": "Walk01",
+  "hurt": "Hurt",
+  "death": "Death",
+  "weapons": [
+    {
+      "name": "Sword",
+      "attacks": [
+        {
+          "animation": "Attack01",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 4, "lastFrame": 4, "x": 1, "y": -2, "width": 27, "height": 5 },
+            { "firstFrame": 5, "lastFrame": 5, "x": 8, "y": -2, "width": 22, "height": 5 },
+            { "firstFrame": 6, "lastFrame": 6, "x": 15, "y": -2, "width": 15, "height": 5 }
+          ]
+        },
+        {
+          "animation": "Attack02",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 5, "lastFrame": 5, "x": 2, "y": -15, "width": 24, "height": 29 },
+            { "firstFrame": 6, "lastFrame": 6, "x": 12, "y": -12, "width": 14, "height": 26 }
+          ]
+        },
+        {
+          "animation": "Attack03",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 2, "lastFrame": 2, "x": -11, "y": 5, "width": 12, "height": 7 },
+            { "firstFrame": 3, "lastFrame": 3, "x": -2, "y": -3, "width": 26, "height": 14 },
+            { "firstFrame": 4, "lastFrame": 4, "x": 7, "y": -18, "width": 16, "height": 16 },
+            { "firstFrame": 7, "lastFrame": 7, "x": 2, "y": -15, "width": 26, "height": 29 },
+            { "firstFrame": 8, "lastFrame": 8, "x": 12, "y": -12, "width": 14, "height": 26 }
+          ]
+        }
+      ]
+    }
+  ]
+}

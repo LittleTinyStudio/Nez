@@ -8,7 +8,7 @@ using Nez.UI;
 namespace Nez.Samples
 {
 	[SampleScene("Ninja Adventure", 10,
-		"WASD / arrows / left stick: move. IJKL / right stick: aim and attack. Z / A: attack while facing.\nTab / Y: switch character. Q / RB: switch Soldier weapon. 1-5 / RB: select Ninja shot.\nHold and release to use Burst. Practice on the targets above or the Blood Monster to the right.")]
+		"WASD / arrows / left stick: move. IJKL / right stick: aim and attack. Z / A: attack while facing.\nTab / Y: Ninja or hero. E / LB: next hero. Q / RB: switch hero weapon.\n1-5 / RB: select Ninja shot. Hold and release to use Burst. The gallery to the south mirrors your controls.")]
 	public class NinjaAdventureScene : SampleScene
 	{
 		internal const int TerrainMask = 1 << 0;
@@ -16,7 +16,7 @@ namespace Nez.Samples
 		const int PlayerMask = 1 << 1;
 		Ninja _player;
 		SpriteAnimation _shotAnimation;
-		Texture2D _arrowTexture;
+		internal HeroGallery Gallery { get; private set; }
 
 		public NinjaAdventureScene() : base(true, true)
 		{
@@ -71,10 +71,11 @@ namespace Nez.Samples
 			CreateEntity("blood-monster", new Vector2(216, 112)).AddComponent(new BloodMonster(_player));
 			AddPracticeTarget(new Vector2(180, 72));
 			AddPracticeTarget(new Vector2(202, 72));
+			Gallery = HeroGallery.AddToScene(this, new Vector2(40, 328));
 
 			// stick something to shoot in the level
 			var moonTexture = Content.LoadTexture(Nez.Content.Shared.Moon);
-			var moonEntity = CreateEntity("moon", new Vector2(412, 460));
+			var moonEntity = CreateEntity("moon", new Vector2(580, 460));
 			moonEntity.AddComponent(new SpriteRenderer(moonTexture));
 			moonEntity.AddComponent(new ProjectileHitDetector());
 			moonEntity.AddComponent(new CircleCollider { PhysicsLayer = TargetMask });
@@ -108,17 +109,16 @@ namespace Nez.Samples
 		public Entity CreateProjectiles(Vector2 position, Vector2 velocity)
 			=> CreateShot(position, velocity, NinjaShot.Ember, 192f, Color.White);
 
-		internal void FireArrow(Vector2 nock, Vector2 direction)
+		internal void FireProjectile(Vector2 nock, Vector2 direction, HeroProjectileRelease release)
 		{
-			const float arrowScale = 0.5f;
-			const float arrowLength = 19 * arrowScale; // The opaque arrow occupies columns 7–25.
-			_arrowTexture ??= Content.LoadTexture(Nez.Content.NinjaAdventure.Arrow, premultiplyAlpha: true);
-			var entity = CreateEntity("arrow", nock + direction * arrowLength);
+			var length = release.Length * release.Scale;
+			var texture = Content.LoadTexture(release.Texture ?? Nez.Content.NinjaAdventure.Arrow, premultiplyAlpha: true);
+			var entity = CreateEntity(release.Texture == null ? "arrow" : "hero-projectile", nock + direction * length);
 			entity.Rotation = System.MathF.Atan2(direction.Y, direction.X);
-			entity.Scale = new Vector2(arrowScale);
-			entity.AddComponent(new FireballProjectileController(direction * 280f, NinjaShot.Ember, 224f, arrowLength));
+			entity.Scale = new Vector2(release.Scale);
+			entity.AddComponent(new FireballProjectileController(direction * 280f, NinjaShot.Ember, 224f, length));
 			// Track the tip of the projectile so its visible impact agrees with the collision sweep.
-			entity.AddComponent(new SpriteRenderer(_arrowTexture) { Origin = new Vector2(26, 16.5f) });
+			entity.AddComponent(new SpriteRenderer(texture) { Origin = new Vector2(release.TipX, release.TipY) });
 		}
 
 		internal void FireShot(Vector2 position, Vector2 direction, NinjaShot shot)

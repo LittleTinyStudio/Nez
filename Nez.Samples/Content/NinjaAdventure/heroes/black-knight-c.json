@@ -1,0 +1,53 @@
+{
+  "name": "Black Knight C",
+  "sprite": "Content/NinjaAdventure/characters/Black Knight_C.aseprite",
+  "idle": "Idle",
+  "walk": "Walk",
+  "hurt": "Hurt",
+  "death": "Death",
+  "weapons": [
+    {
+      "name": "Sword",
+      "attacks": [
+        {
+          "animation": "Attack01",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 4, "lastFrame": 4, "x": -16, "y": -29, "width": 26, "height": 13 },
+            { "firstFrame": 5, "lastFrame": 5, "x": 9, "y": -27, "width": 35, "height": 31 },
+            { "firstFrame": 6, "lastFrame": 6, "x": 9, "y": -25, "width": 36, "height": 46 },
+            { "firstFrame": 7, "lastFrame": 7, "x": 11, "y": 1, "width": 22, "height": 24 }
+          ]
+        },
+        {
+          "animation": "Attack02",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 3, "lastFrame": 3, "x": -21, "y": -13, "width": 22, "height": 16 },
+            { "firstFrame": 4, "lastFrame": 4, "x": -24, "y": -6, "width": 52, "height": 12 },
+            { "firstFrame": 5, "lastFrame": 5, "x": -15, "y": -36, "width": 53, "height": 53 },
+            { "firstFrame": 6, "lastFrame": 6, "x": 1, "y": -36, "width": 37, "height": 26 }
+          ]
+        },
+        {
+          "animation": "Attack03",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 4, "lastFrame": 4, "x": -10, "y": -38, "width": 26, "height": 13 },
+            { "firstFrame": 5, "lastFrame": 5, "x": 21, "y": -32, "width": 14, "height": 40 },
+            { "firstFrame": 6, "lastFrame": 6, "x": -18, "y": -50, "width": 66, "height": 58 },
+            { "firstFrame": 7, "lastFrame": 7, "x": -18, "y": -50, "width": 68, "height": 58 },
+            { "firstFrame": 8, "lastFrame": 8, "x": -19, "y": -50, "width": 67, "height": 58 },
+            { "firstFrame": 9, "lastFrame": 9, "x": 24, "y": -50, "width": 23, "height": 58 },
+            { "firstFrame": 10, "lastFrame": 10, "x": 24, "y": -37, "width": 23, "height": 45 },
+            { "firstFrame": 11, "lastFrame": 11, "x": 24, "y": -41, "width": 22, "height": 49 },
+            { "firstFrame": 12, "lastFrame": 12, "x": 31, "y": -21, "width": 12, "height": 29 }
+          ]
+        }
+      ]
+    }
+  ]
+}

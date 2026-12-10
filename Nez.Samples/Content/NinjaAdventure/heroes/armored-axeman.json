@@ -1,0 +1,49 @@
+{
+  "name": "Armored Axeman",
+  "sprite": "Content/NinjaAdventure/characters/Armored Axeman.aseprite",
+  "idle": "Idle",
+  "walk": "Walk",
+  "hurt": "Hurt",
+  "death": "Death",
+  "weapons": [
+    {
+      "name": "Axe",
+      "attacks": [
+        {
+          "animation": "Attack01",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 4, "lastFrame": 4, "x": -15, "y": -21, "width": 43, "height": 33 },
+            { "firstFrame": 5, "lastFrame": 5, "x": 3, "y": -18, "width": 22, "height": 30 }
+          ]
+        },
+        {
+          "animation": "Attack02",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 4, "lastFrame": 4, "x": -11, "y": -8, "width": 40, "height": 20 },
+            { "firstFrame": 5, "lastFrame": 5, "x": -9, "y": -11, "width": 34, "height": 25 },
+            { "firstFrame": 6, "lastFrame": 6, "x": -23, "y": -5, "width": 44, "height": 15 },
+            { "firstFrame": 7, "lastFrame": 7, "x": -20, "y": -9, "width": 38, "height": 18 },
+            { "firstFrame": 8, "lastFrame": 8, "x": -11, "y": -8, "width": 40, "height": 20 }
+          ]
+        },
+        {
+          "animation": "Attack03",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 4, "lastFrame": 4, "x": -14, "y": -8, "width": 39, "height": 19 },
+            { "firstFrame": 5, "lastFrame": 5, "x": -5, "y": -21, "width": 21, "height": 10 },
+            { "firstFrame": 7, "lastFrame": 7, "x": -15, "y": -21, "width": 43, "height": 33 },
+            { "firstFrame": 8, "lastFrame": 8, "x": 3, "y": -18, "width": 33, "height": 30 },
+            { "firstFrame": 9, "lastFrame": 9, "x": 10, "y": -4, "width": 34, "height": 16 },
+            { "firstFrame": 10, "lastFrame": 10, "x": 12, "y": 3, "width": 35, "height": 9 }
+          ]
+        }
+      ]
+    }
+  ]
+}

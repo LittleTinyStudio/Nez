@@ -1,0 +1,45 @@
+{
+  "name": "Werebear",
+  "sprite": "Content/NinjaAdventure/characters/Werebear.aseprite",
+  "idle": "Idle",
+  "walk": "Walk",
+  "hurt": "Hurt",
+  "death": "Death",
+  "weapons": [
+    {
+      "name": "Claws",
+      "attacks": [
+        {
+          "animation": "Attack01",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 5, "lastFrame": 5, "x": 7, "y": -15, "width": 26, "height": 25 },
+            { "firstFrame": 6, "lastFrame": 6, "x": 9, "y": -1, "width": 23, "height": 11 }
+          ]
+        },
+        {
+          "animation": "Attack02",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 4, "lastFrame": 4, "x": 6, "y": -15, "width": 25, "height": 27 },
+            { "firstFrame": 5, "lastFrame": 5, "x": 6, "y": -4, "width": 23, "height": 16 },
+            { "firstFrame": 9, "lastFrame": 9, "x": 5, "y": -3, "width": 25, "height": 19 },
+            { "firstFrame": 10, "lastFrame": 10, "x": 10, "y": 3, "width": 20, "height": 13 }
+          ]
+        },
+        {
+          "animation": "Attack03",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 5, "lastFrame": 5, "x": -15, "y": -17, "width": 47, "height": 25 },
+            { "firstFrame": 6, "lastFrame": 6, "x": -24, "y": -8, "width": 60, "height": 16 },
+            { "firstFrame": 7, "lastFrame": 7, "x": -26, "y": 2, "width": 64, "height": 6 }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Skeleton",
+  "sprite": "Content/NinjaAdventure/characters/Skeleton.aseprite",
+  "idle": "Idle",
+  "walk": "Walk",
+  "hurt": "Hurt",
+  "death": "Death",
+  "weapons": [
+    {
+      "name": "Sword",
+      "attacks": [
+        {
+          "animation": "Attack01",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 3, "lastFrame": 3, "x": 2, "y": -18, "width": 21, "height": 25 },
+            { "firstFrame": 4, "lastFrame": 4, "x": 8, "y": -16, "width": 15, "height": 23 }
+          ]
+        },
+        {
+          "animation": "Attack02",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 3, "lastFrame": 3, "x": -12, "y": -3, "width": 42, "height": 14 },
+            { "firstFrame": 4, "lastFrame": 4, "x": 5, "y": -3, "width": 25, "height": 14 }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "Warlock",
+  "sprite": "Content/NinjaAdventure/characters/Warlock.aseprite",
+  "idle": "Idle",
+  "walk": "Walk",
+  "hurt": "Hurt",
+  "death": "Death",
+  "weapons": [
+    {
+      "name": "Magic",
+      "attacks": [
+        {
+          "animation": "Attack01",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 4, "lastFrame": 4, "x": 8, "y": -18, "width": 13, "height": 13 }
+          ]
+        },
+        {
+          "animation": "Attack02(With magic effects)",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 5, "lastFrame": 5, "x": 29, "y": -43, "width": 3, "height": 52 },
+            { "firstFrame": 6, "lastFrame": 6, "x": 28, "y": -43, "width": 5, "height": 52 },
+            { "firstFrame": 7, "lastFrame": 7, "x": 16, "y": -40, "width": 30, "height": 51 },
+            { "firstFrame": 8, "lastFrame": 8, "x": 16, "y": -39, "width": 30, "height": 50 },
+            { "firstFrame": 9, "lastFrame": 9, "x": 16, "y": -46, "width": 30, "height": 57 },
+            { "firstFrame": 10, "lastFrame": 10, "x": 16, "y": -36, "width": 30, "height": 47 },
+            { "firstFrame": 11, "lastFrame": 11, "x": 16, "y": -37, "width": 30, "height": 48 },
+            { "firstFrame": 12, "lastFrame": 12, "x": 20, "y": -34, "width": 22, "height": 43 },
+            { "firstFrame": 13, "lastFrame": 13, "x": 20, "y": -34, "width": 21, "height": 43 }
+          ]
+        }
+      ]
+    }
+  ]
+}

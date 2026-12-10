@@ -1,0 +1,50 @@
+{
+  "name": "Black Knight B",
+  "sprite": "Content/NinjaAdventure/characters/Black Knight_B.aseprite",
+  "idle": "Idle",
+  "walk": "Walk",
+  "hurt": "Hurt",
+  "death": "Death",
+  "weapons": [
+    {
+      "name": "Weapons",
+      "attacks": [
+        {
+          "animation": "Attack01",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 3, "lastFrame": 3, "x": -14, "y": -24, "width": 21, "height": 20 },
+            { "firstFrame": 4, "lastFrame": 4, "x": 11, "y": -19, "width": 26, "height": 29 },
+            { "firstFrame": 5, "lastFrame": 5, "x": 11, "y": -10, "width": 27, "height": 20 },
+            { "firstFrame": 6, "lastFrame": 6, "x": 14, "y": -14, "width": 23, "height": 24 }
+          ]
+        },
+        {
+          "animation": "Attack02",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 5, "lastFrame": 5, "x": 9, "y": -10, "width": 20, "height": 15 },
+            { "firstFrame": 6, "lastFrame": 6, "x": 7, "y": -19, "width": 22, "height": 30 },
+            { "firstFrame": 7, "lastFrame": 7, "x": 22, "y": -19, "width": 7, "height": 27 }
+          ]
+        },
+        {
+          "animation": "Attack03",
+          "locksMovement": true,
+          "hiddenLayer": "fx",
+          "projectile": {
+            "frame": 6,
+            "nockX": 54,
+            "nockY": 49,
+            "scale": 1,
+            "texture": "Content/NinjaAdventure/cannonball.png",
+            "tipX": 21,
+            "length": 9
+          }
+        }
+      ]
+    }
+  ]
+}

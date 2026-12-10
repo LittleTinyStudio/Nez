@@ -1,0 +1,34 @@
+{
+  "name": "Demon A",
+  "sprite": "Content/NinjaAdventure/characters/Demon_A.aseprite",
+  "idle": "Idle",
+  "walk": "Walk",
+  "hurt": "Hurt",
+  "death": "Death",
+  "weapons": [
+    {
+      "name": "Claws",
+      "attacks": [
+        {
+          "animation": "Attack01",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 4, "lastFrame": 4, "x": 0, "y": 0, "width": 20, "height": 7 },
+            { "firstFrame": 5, "lastFrame": 5, "x": 7, "y": 0, "width": 22, "height": 5 },
+            { "firstFrame": 6, "lastFrame": 6, "x": 14, "y": 0, "width": 15, "height": 5 }
+          ]
+        },
+        {
+          "animation": "Attack02",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 3, "lastFrame": 3, "x": 10, "y": -5, "width": 13, "height": 14 },
+            { "firstFrame": 4, "lastFrame": 4, "x": 10, "y": 0, "width": 13, "height": 9 }
+          ]
+        }
+      ]
+    }
+  ]
+}

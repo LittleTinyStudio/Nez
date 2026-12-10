@@ -19,11 +19,13 @@ namespace Nez.Samples
 		internal string ShotStatus => _shot != NinjaShot.Burst ? _shot.ToString()
 			: _charge >= BurstChargeTime ? "Burst ready - release"
 			: _charge > 0 ? "Burst charging" : "Burst - hold to charge";
-		internal string WeaponStatus => _useSoldier ? $"{_soldier.Name} | {_soldier.WeaponName}" : $"Ninja | Shot: {ShotStatus}";
+		internal string WeaponStatus => _useHero ? $"{_hero.Name} | {_hero.WeaponName}" : $"Ninja | Shot: {ShotStatus}";
 
 		SpriteAnimator _animator;
-		Hero _soldier;
-		bool _useSoldier;
+		Hero _hero;
+		bool _useHero;
+		string[] _heroRoster;
+		int _heroIndex;
 
 		SubpixelVector2 _subpixelV2 = new SubpixelVector2();
 		Mover _mover;
@@ -89,8 +91,8 @@ namespace Nez.Samples
 				sprites[13]
 			});
 
-			_soldier = new Hero((NinjaAdventureScene)Entity.Scene, _animator, shadow, Nez.Content.NinjaAdventure.Soldier);
-			_soldier.WeaponChanged += () => ShotChanged?.Invoke();
+			_heroRoster = HeroDefinition.LoadRoster(Entity.Scene.Content);
+			_hero = CreateHero(0, shadow);
 			SetupInput();
 		}
 
@@ -101,13 +103,13 @@ namespace Nez.Samples
 
 			Health = Math.Max(0, Health - damage);
 			_hurtTime = Health == 0 ? 0.75f : 0.2f;
-			if (_useSoldier)
-				_soldier.PlayDamage(Health == 0);
+			if (_useHero)
+				_hero.PlayDamage(Health == 0);
 			else
 				_animator.Color = Color.IndianRed;
 			if (Health == 0)
 			{
-				if (!_useSoldier)
+				if (!_useHero)
 					_animator.Pause();
 				_charge = 0;
 				ShotChanged?.Invoke();
@@ -117,7 +119,7 @@ namespace Nez.Samples
 
 		public override void OnRemovedFromEntity()
 		{
-			_soldier.Dispose();
+			_hero.Dispose();
 			// deregister virtual input
 			_fireInput.Deregister();
 			_xAxisInput.Deregister();
@@ -126,8 +128,8 @@ namespace Nez.Samples
 
 		public override void DebugRender(Batcher batcher)
 		{
-			if (_useSoldier)
-				_soldier.DebugRender(batcher);
+			if (_useHero)
+				_hero.DebugRender(batcher);
 		}
 
 		void SetupInput()
@@ -154,6 +156,7 @@ namespace Nez.Samples
 
 		void IUpdatable.Update()
 		{
+			var gallery = ((NinjaAdventureScene)Entity.Scene).Gallery;
 			if (_hurtTime > 0)
 			{
 				_hurtTime -= Time.DeltaTime;
@@ -163,8 +166,11 @@ namespace Nez.Samples
 
 			if (Health == 0)
 			{
-				if (_hurtTime > 0 || (_useSoldier && _soldier.IsPlayingAction))
+				if (_hurtTime > 0 || (_useHero && _hero.IsPlayingAction))
+				{
+					gallery?.ApplyInput(Vector2.Zero, Vector2.Zero, false, _moveSpeed);
 					return;
+				}
 				_subpixelV2.Reset();
 				Entity.Position = _spawnPosition;
 				Health = MaxHealth;
@@ -173,7 +179,7 @@ namespace Nez.Samples
 
 			var gamepad = Input.GamePads[0];
 			if (Input.IsKeyPressed(Keys.Tab) || gamepad.IsButtonPressed(Buttons.Y))
-				SetSoldier(!_useSoldier);
+				SetHeroMode(!_useHero);
 
 			var moveDir = new Vector2(_xAxisInput.Value, _yAxisInput.Value);
 			var facing = _facing;
@@ -193,12 +199,17 @@ namespace Nez.Samples
 			if (aim == Vector2.Zero && _fireInput.IsDown)
 				aim = facing;
 
-			if (_useSoldier)
+			var switchWeapon = Input.IsKeyPressed(Keys.Q) || gamepad.IsButtonPressed(Buttons.RightShoulder);
+			gallery?.ApplyInput(moveDir, aim, switchWeapon, _moveSpeed);
+
+			if (_useHero)
 			{
-				if (Input.IsKeyPressed(Keys.Q) || gamepad.IsButtonPressed(Buttons.RightShoulder))
-					_soldier.ToggleWeapon();
-				_soldier.Update(moveDir, aim);
-				if (_soldier.LocksMovement)
+				if (Input.IsKeyPressed(Keys.E) || gamepad.IsButtonPressed(Buttons.LeftShoulder))
+					SelectNextHero();
+				if (switchWeapon)
+					_hero.ToggleWeapon();
+				_hero.Update(moveDir, aim);
+				if (_hero.LocksMovement)
 					return;
 			}
 
@@ -211,7 +222,7 @@ namespace Nez.Samples
 				_mover.ApplyMovement(movement);
 			}
 
-			if (_useSoldier)
+			if (_useHero)
 				return;
 
 			PlayNinjaMovement(moveDir);
@@ -225,23 +236,45 @@ namespace Nez.Samples
 			UpdateShooting(aim, Time.DeltaTime);
 		}
 
-		internal void SetSoldier(bool enabled)
+		internal void SetHeroMode(bool enabled)
 		{
-			if (_useSoldier == enabled)
+			if (_useHero == enabled)
 				return;
-			_useSoldier = enabled;
+			_useHero = enabled;
 			_charge = 0;
 			_shotCooldown = 0;
 			_animator.Color = Color.White;
 			if (enabled)
-				_soldier.Activate(_facing.X);
+				_hero.Activate(_facing.X);
 			else
 			{
-				_soldier.Deactivate();
+				_hero.Deactivate();
 				_animator.Play(NinjaWalkAnimation(_facing));
 				_animator.Pause();
 			}
 			ShotChanged?.Invoke();
+		}
+
+		internal void SelectNextHero()
+		{
+			if (!_useHero || _hero.IsPlayingAction || _heroRoster.Length < 2)
+				return;
+
+			var index = (_heroIndex + 1) % _heroRoster.Length;
+			var next = CreateHero(index, Entity.GetComponent<SpriteMime>());
+			_hero.Deactivate();
+			_hero.Dispose();
+			_hero = next;
+			_heroIndex = index;
+			_hero.Activate(_facing.X);
+			ShotChanged?.Invoke();
+		}
+
+		Hero CreateHero(int index, SpriteMime shadow)
+		{
+			var hero = new Hero((NinjaAdventureScene)Entity.Scene, _animator, shadow, _heroRoster[index]);
+			hero.WeaponChanged += () => ShotChanged?.Invoke();
+			return hero;
 		}
 
 		void PlayNinjaMovement(Vector2 movement)

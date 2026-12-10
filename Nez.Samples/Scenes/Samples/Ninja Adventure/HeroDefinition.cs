@@ -20,6 +20,14 @@ namespace Nez.Samples
 		public HeroEnemyDefinition Enemy { get; set; }
 		public HeroWeaponDefinition[] Weapons { get; set; }
 
+		public static string[] LoadRoster(NezContentManager content)
+		{
+			var roster = JsonSerializer.Deserialize<string[]>(content.LoadJson(Nez.Content.NinjaAdventure.HeroRoster));
+			if (roster == null || roster.Length == 0)
+				throw new InvalidDataException("Ninja Adventure hero roster is empty.");
+			return roster;
+		}
+
 		public static HeroDefinition Load(NezContentManager content, string path)
 		{
 			var hero = JsonSerializer.Deserialize<HeroDefinition>(content.LoadJson(path), new JsonSerializerOptions(JsonSerializerDefaults.Web));
@@ -29,14 +37,14 @@ namespace Nez.Samples
 			return hero;
 		}
 
-		public SpriteAtlas CreateAtlas()
+		public SpriteAtlas CreateAtlas(bool keepAttackEffects = false)
 		{
 			var sprite = AsepriteFileLoader.Load(Sprite);
-			PrepareAnimations(sprite);
+			PrepareAnimations(sprite, keepAttackEffects);
 			return sprite.ToSpriteAtlas();
 		}
 
-		void PrepareAnimations(AsepriteFile sprite)
+		void PrepareAnimations(AsepriteFile sprite, bool keepAttackEffects)
 		{
 			FindTag(sprite, Idle);
 			FindTag(sprite, Walk);
@@ -51,17 +59,18 @@ namespace Nez.Samples
 				{
 					var tag = FindTag(sprite, attack?.Animation);
 					var lastFrame = tag.To - tag.From;
-					if (attack.DamageZones == null || (attack.DamageZones.Length == 0 && attack.Arrow == null))
-						throw new InvalidDataException($"Hero '{Name}' attack '{tag.Name}' requires a damage zone or arrow.");
-					if (attack.Arrow != null && (attack.Arrow.Frame < 0 || attack.Arrow.Frame > lastFrame))
-						throw new InvalidDataException($"Hero '{Name}' attack '{tag.Name}' has an invalid arrow release frame.");
+					var release = attack.Release;
+					if (attack.DamageZones == null || (attack.DamageZones.Length == 0 && release == null))
+						throw new InvalidDataException($"Hero '{Name}' attack '{tag.Name}' requires a damage zone or projectile.");
+					if (release != null && (release.Frame < 0 || release.Frame > lastFrame || release.Scale <= 0 || release.Length <= 0))
+						throw new InvalidDataException($"Hero '{Name}' attack '{tag.Name}' has invalid projectile settings.");
 					foreach (var zone in attack.DamageZones)
 					{
 						if (zone == null || zone.FirstFrame < 0 || zone.LastFrame < zone.FirstFrame || zone.LastFrame > lastFrame
 							|| zone.Width <= 0 || zone.Height <= 0 || attack.Damage <= 0)
 							throw new InvalidDataException($"Hero '{Name}' attack '{tag.Name}' has an invalid damage zone.");
 					}
-					if (!string.IsNullOrEmpty(attack.HiddenLayer))
+					if (!keepAttackEffects && !string.IsNullOrEmpty(attack.HiddenLayer))
 						for (var frame = tag.From; frame <= tag.To; frame++)
 							sprite.Frames[frame].Cels.RemoveAll(cel => cel.Layer.Name == attack.HiddenLayer);
 				}
@@ -95,7 +104,9 @@ namespace Nez.Samples
 		public string HiddenLayer { get; set; }
 		public int Damage { get; set; } = 1;
 		public HeroDamageZone[] DamageZones { get; set; } = Array.Empty<HeroDamageZone>();
-		public HeroArrowRelease Arrow { get; set; }
+		public HeroProjectileRelease Arrow { get; set; }
+		public HeroProjectileRelease Projectile { get; set; }
+		public HeroProjectileRelease Release => Projectile ?? Arrow;
 	}
 
 	sealed class HeroDamageZone
@@ -117,10 +128,15 @@ namespace Nez.Samples
 		}
 	}
 
-	sealed class HeroArrowRelease
+	sealed class HeroProjectileRelease
 	{
 		public int Frame { get; set; }
 		public float NockX { get; set; }
 		public float NockY { get; set; }
+		public float Scale { get; set; } = 0.5f;
+		public string Texture { get; set; }
+		public float TipX { get; set; } = 26f;
+		public float TipY { get; set; } = 16.5f;
+		public float Length { get; set; } = 19f;
 	}
 }

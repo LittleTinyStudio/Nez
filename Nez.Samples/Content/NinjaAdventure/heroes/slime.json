@@ -1,0 +1,33 @@
+{
+  "name": "Slime",
+  "sprite": "Content/NinjaAdventure/characters/Slime.aseprite",
+  "idle": "Idle",
+  "walk": "Walk",
+  "hurt": "Hurt",
+  "death": "Death",
+  "weapons": [
+    {
+      "name": "Slime",
+      "attacks": [
+        {
+          "animation": "Attack01",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 3, "lastFrame": 3, "x": 0, "y": -2, "width": 35, "height": 8 },
+            { "firstFrame": 4, "lastFrame": 4, "x": 6, "y": -3, "width": 29, "height": 7 }
+          ]
+        },
+        {
+          "animation": "Attack02",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 8, "lastFrame": 8, "x": 14, "y": -8, "width": 36, "height": 31 },
+            { "firstFrame": 9, "lastFrame": 9, "x": 18, "y": -7, "width": 32, "height": 30 }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Demoness B",
+  "sprite": "Content/NinjaAdventure/characters/Demoness_B.aseprite",
+  "idle": "Idle",
+  "walk": "Walk",
+  "hurt": "Hurt",
+  "death": "Death",
+  "weapons": [
+    {
+      "name": "Claws",
+      "attacks": [
+        {
+          "animation": "Attack01",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 4, "lastFrame": 4, "x": -1, "y": -31, "width": 24, "height": 24 },
+            { "firstFrame": 5, "lastFrame": 5, "x": 20, "y": -21, "width": 18, "height": 41 },
+            { "firstFrame": 6, "lastFrame": 6, "x": 7, "y": -4, "width": 27, "height": 33 }
+          ]
+        },
+        {
+          "animation": "Attack02",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 4, "lastFrame": 4, "x": -25, "y": -16, "width": 66, "height": 34 },
+            { "firstFrame": 5, "lastFrame": 5, "x": -14, "y": 3, "width": 49, "height": 16 }
+          ]
+        }
+      ]
+    }
+  ]
+}

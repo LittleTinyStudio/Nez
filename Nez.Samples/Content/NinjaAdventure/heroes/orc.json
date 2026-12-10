@@ -1,0 +1,33 @@
+{
+  "name": "Orc",
+  "sprite": "Content/NinjaAdventure/characters/Orc.aseprite",
+  "idle": "Idle",
+  "walk": "Walk",
+  "hurt": "Hurt",
+  "death": "Death",
+  "weapons": [
+    {
+      "name": "Axe",
+      "attacks": [
+        {
+          "animation": "Attack01",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 3, "lastFrame": 3, "x": 4, "y": -15, "width": 20, "height": 28 },
+            { "firstFrame": 4, "lastFrame": 4, "x": 14, "y": -3, "width": 10, "height": 16 }
+          ]
+        },
+        {
+          "animation": "Attack02",
+          "locksMovement": true,
+          "damage": 1,
+          "damageZones": [
+            { "firstFrame": 3, "lastFrame": 3, "x": 2, "y": -15, "width": 23, "height": 32 },
+            { "firstFrame": 4, "lastFrame": 4, "x": 2, "y": 1, "width": 16, "height": 16 }
+          ]
+        }
+      ]
+    }
+  ]
+}
