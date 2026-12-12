@@ -8,13 +8,15 @@ namespace Nez.Samples
     public class Game1 : Core
     {
         readonly bool _smokeTest;
+        readonly bool _ninjaAutoBattle;
         Type[] _sampleTypes;
         int _sampleIndex;
         int _frames;
 
-        public Game1(bool smokeTest = false)
+        public Game1(bool smokeTest = false, bool ninjaAutoBattle = false)
         {
             _smokeTest = smokeTest;
+            _ninjaAutoBattle = ninjaAutoBattle;
             Window.Title = "Nez Samples";
             if (smokeTest)
             {
@@ -29,7 +31,7 @@ namespace Nez.Samples
             Window.AllowUserResizing = true;
             if (!_smokeTest)
             {
-                Scene = new BasicScene();
+                Scene = _ninjaAutoBattle ? new NinjaAutoBattleScene() : new BasicScene();
                 return;
             }
 

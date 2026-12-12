@@ -10,7 +10,7 @@ namespace Nez.Samples
         static void Main(string[] args)
         {
             Directory.SetCurrentDirectory(AppContext.BaseDirectory);
-            using var game = new Game1(args.Contains("--smoke-test"));
+            using var game = new Game1(args.Contains("--smoke-test"), args.Contains("--ninja-auto-battle"));
             game.Run();
         }
     }
